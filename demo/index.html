@@ -28,8 +28,8 @@
 <link rel="apple-touch-icon" href="/img/logo/klinifant-app-icoon-180.png">
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css">
-<script src="/js/main.js" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=202612191554">
+<script src="/js/main.js?v=202612191554" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.klinifant.nl/"}, {"@type": "ListItem", "position": 2, "name": "Demo", "item": "https://www.klinifant.nl/demo/"}]}</script>
 </head>
 <body class="">
@@ -75,7 +75,8 @@
   <div class="demo-planner">
     <div class="aanvraag" data-aanvraag>
   <form class="aanvraag-form" name="aanvraag" method="POST" action="https://script.google.com/macros/s/AKfycbyWzyaNiS7G1uz8GH4sCQN0y1oKuxKMMsOgznHe95S6EYVPK84w1Y1mDwWTURmmYj_qkQ/exec">
-    <script>if(window.fetch)document.currentScript.parentNode.classList.add("is-actief")</script>
+    <script>if(window.fetch){var f=document.currentScript.parentNode;f.classList.add("is-actief");if(/[?&]pakket=(starter|groei|kliniek)(&|#|$)/i.test(location.search))f.classList.add("pakket-eerst")}</script>
+    <input type="hidden" name="pakket" value="">
     <p class="veld-nep" aria-hidden="true"><label>Dit veld niet invullen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
     <div class="aanvraag-kop" data-aanvraag-kop>
@@ -84,6 +85,15 @@
         <button type="button" class="aanvraag-terug" data-terug hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> Terug</button>
       </div>
       <div class="aanvraag-voortgang" aria-hidden="true"><i data-balk></i><i data-balk></i><i data-balk></i></div>
+      <div class="aanvraag-pakket" data-pakket hidden>
+        <p class="aanvraag-pakket-regel" aria-live="polite">Je kiest: <strong data-pakket-naam></strong> <button type="button" class="aanvraag-pakket-wijzig" data-pakket-wijzig aria-expanded="false" aria-controls="aanvraag-pakket-keuze">Wijzigen</button></p>
+        <div class="aanvraag-pakket-keuze" id="aanvraag-pakket-keuze" role="group" aria-label="Kies een pakket" data-pakket-keuze hidden>
+          <button type="button" data-kies-pakket="starter">Starter</button>
+          <button type="button" data-kies-pakket="groei">Groei</button>
+          <button type="button" data-kies-pakket="kliniek">Kliniek</button>
+          <button type="button" class="aanvraag-pakket-demo" data-geen-pakket>Liever eerst een demo</button>
+        </div>
+      </div>
     </div>
 
     <section class="aanvraag-stap" data-stap="1">
@@ -118,7 +128,7 @@
 
     <section class="aanvraag-stap aanvraag-stap-gegevens" data-stap="3">
       <h2 class="aanvraag-titel" id="aanvraag-k3" tabindex="-1">Waar bereiken we je?</h2>
-      <p class="aanvraag-noot aanvraag-alleen-zonder-js">Schrijf bij je bericht of je eerst een demo wilt of direct wilt beginnen, en of je nu al met software werkt.</p>
+      <p class="aanvraag-noot aanvraag-alleen-zonder-js">Schrijf bij je bericht of je eerst een demo wilt of direct wilt beginnen (en dan welk pakket: Starter, Groei of Kliniek), en of je nu al met software werkt.</p>
       <div class="aanvraag-velden">
         <div class="form-veld">
           <label for="aanvraag-naam">Naam</label>
@@ -159,7 +169,7 @@
     </section>
   </form>
 </div>
-<script src="/js/demo-stappen.js" defer></script>
+<script src="/js/demo-stappen.js?v=202612191554" defer></script>
 
     <div class="demo-whatsapp">
       <p class="zacht" style="margin:0">Liever even appen? Stuur ons een bericht, dan regelen we het daar.</p>

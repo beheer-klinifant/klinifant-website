@@ -844,7 +844,6 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .eerste-tien { margin: 56px auto 0; max-width: 1160px; background: var(--perzik-soft); border-radius: 30px; padding: clamp(24px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 24px 48px; }
 .eerste-tien .h2 { font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 12px; }
 .eerste-tien .check-lijst li { align-items: flex-start; }
-.tabel-scroll .tabel-starter { min-width: 0; max-width: 520px; }
 @media (max-width: 960px) {
   .prijzen-drie, .c4-prijzen .prijzen-drie { grid-template-columns: minmax(0, 520px); }
   .prijzen-drie .prijs-wie { min-height: 0; }
@@ -1059,3 +1058,29 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
   .aanvraag-klaar-knoppen .knop { flex: 1 1 100%; }
 }
 .aanvraag [hidden] { display: none !important; }
+
+/* ---------- Pakket kiezen (prijskaarten en aanvraag) ---------- */
+.prijskaart-acties { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.prijskaart-demo { align-self: center; font-size: 15px; font-weight: 600; color: var(--teal); padding: 6px 4px; min-height: 32px; display: inline-flex; align-items: center; }
+.prijskaart-demo:hover { color: var(--inkt); }
+.aanvraag-pakket { display: flex; flex-direction: column; gap: 10px; background: var(--wit); border: 1px solid var(--lijn); border-radius: 16px; padding: 12px 16px; }
+.aanvraag-pakket-regel { margin: 0; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.aanvraag-pakket-wijzig { margin-left: auto; background: transparent; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: var(--teal); padding: 6px 4px; min-height: 36px; text-decoration: underline; text-underline-offset: 3px; }
+.aanvraag-pakket-wijzig:hover { color: var(--inkt); }
+.aanvraag-pakket-keuze { display: flex; flex-wrap: wrap; gap: 8px; }
+.aanvraag-pakket-keuze button { font: inherit; font-size: 15px; font-weight: 600; color: var(--inkt); background: var(--wit); border: 1.5px solid var(--lijn); border-radius: 999px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
+.aanvraag-pakket-keuze button:hover { border-color: var(--teal); color: var(--teal); }
+.aanvraag-pakket-keuze button.is-gekozen { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
+.aanvraag-pakket-keuze .aanvraag-pakket-demo { border-style: dashed; font-weight: 500; color: var(--tekst-2); }
+
+/* De Eerste Tien: teller met plekken */
+.eerste-tien .teller { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 18px 0 0; font-size: 16px; color: var(--inkt); }
+.teller-stippen { display: inline-flex; gap: 5px; }
+.teller-stippen span { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--perzik-tekst); }
+.teller-stippen span.vol { background: var(--perzik-tekst); }
+.teller-tekst strong { font-weight: 700; }
+
+/* Via de prijskaarten (?pakket=...): meteen stap 2 tonen, zonder even stap 1 */
+.aanvraag-form.is-actief.pakket-eerst:not(.is-gestart) .aanvraag-stap[data-stap="1"] { display: none; }
+.aanvraag-form.is-actief.pakket-eerst:not(.is-gestart) .aanvraag-stap[data-stap="2"] { display: flex; animation: none; }
+.aanvraag-form.pakket-eerst:not(.is-gestart) .aanvraag-kop { visibility: hidden; }

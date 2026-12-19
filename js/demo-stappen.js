@@ -15,8 +15,23 @@
   var verstuur = form.querySelector('[type="submit"]');
   var verstuurTekst = verstuur ? verstuur.textContent : '';
   var overzicht = form.querySelector('[data-overzicht]');
-  var keuzes = { weg: '', huidig: '' };
+  var pakketBlok = form.querySelector('[data-pakket]');
+  var pakketNaam = form.querySelector('[data-pakket-naam]');
+  var pakketWijzig = form.querySelector('[data-pakket-wijzig]');
+  var pakketKeuze = form.querySelector('[data-pakket-keuze]');
+  var pakketVeld = form.elements.pakket;
+  var keuzes = { weg: '', huidig: '', pakket: '' };
+  // Zonder prototype, zodat ?pakket=constructor niet als pakket telt.
+  var pakketten = Object.create(null);
+  pakketten.starter = 'Starter';
+  pakketten.groei = 'Groei';
+  pakketten.kliniek = 'Kliniek';
+  var pakketSleutel = '';
+  var pakketGezien = false;
+  var pakketDemo = form.querySelector('[data-geen-pakket]');
   var nu = 1;
+  // Komt iemand binnen met ?pakket=groei (vanaf de prijskaarten), dan is stap 1 niet meer nodig.
+  var eerste = 1;
 
   var meldingen = {
     ongeldig: 'Vul je naam, e-mailadres en telefoonnummer in.',
@@ -34,10 +49,17 @@
     var invoer = n <= 3;
     kop.hidden = !invoer;
     if (invoer) {
-      teller.textContent = 'Stap ' + n + ' van 3';
-      balken.forEach(function (b, i) { b.classList.toggle('is-klaar', i < n); });
-      terug.hidden = n === 1;
+      teller.textContent = 'Stap ' + (n - eerste + 1) + ' van ' + (4 - eerste);
+      balken.forEach(function (b, i) { b.hidden = i < eerste - 1; b.classList.toggle('is-klaar', i < n); });
+      terug.hidden = n === eerste;
     }
+    // De pakketregel staat bij "direct beginnen" of als je via de prijskaarten komt, en blijft staan zodat je kunt terugwisselen.
+    if (n === 1 || n === 4) {
+      pakketGezien = false;
+    } else if (eerste === 2 || keuzes.weg === 'Direct beginnen') {
+      pakketGezien = true;
+    }
+    pakketBlok.hidden = !pakketGezien;
     if (focus) {
       var titel = form.querySelector('[data-stap="' + n + '"] .aanvraag-titel');
       if (titel) {
@@ -56,26 +78,103 @@
     });
   }
 
+  function pakketBekend(sleutel) {
+    return Object.prototype.hasOwnProperty.call(pakketten, sleutel);
+  }
+
+  function pakketSluit() {
+    pakketKeuze.hidden = true;
+    pakketWijzig.setAttribute('aria-expanded', 'false');
+  }
+
+  // Zet de regel "Je kiest: ...", de knoppen en het verborgen veld gelijk met wat gekozen is.
+  function werkPakketBij() {
+    keuzes.pakket = pakketBekend(pakketSleutel) ? pakketten[pakketSleutel] : '';
+    pakketVeld.value = keuzes.pakket;
+    pakketNaam.textContent = keuzes.pakket || (keuzes.weg === 'Eerst een demo' ? 'eerst een demo' : 'direct beginnen');
+    pakketKeuze.querySelectorAll('[data-kies-pakket]').forEach(function (k) {
+      var aan = k.getAttribute('data-kies-pakket') === pakketSleutel;
+      k.classList.toggle('is-gekozen', aan);
+      k.setAttribute('aria-pressed', String(aan));
+    });
+    var demo = keuzes.weg === 'Eerst een demo';
+    pakketDemo.classList.toggle('is-gekozen', demo);
+    pakketDemo.setAttribute('aria-pressed', String(demo));
+  }
+
+  // Past alleen ?pakket aan; andere parameters (utm, gclid) blijven staan.
+  function werkUrlBij() {
+    if (!(window.history && history.replaceState)) return;
+    var p = new URLSearchParams(location.search);
+    if (keuzes.pakket) p.set('pakket', pakketSleutel); else p.delete('pakket');
+    var q = p.toString();
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+  }
+
+  pakketWijzig.addEventListener('click', function () {
+    var open = pakketKeuze.hidden;
+    pakketKeuze.hidden = !open;
+    pakketWijzig.setAttribute('aria-expanded', String(open));
+  });
+  pakketKeuze.querySelectorAll('[data-kies-pakket]').forEach(function (k) {
+    k.addEventListener('click', function () {
+      pakketSleutel = k.getAttribute('data-kies-pakket');
+      keuzes.weg = 'Direct beginnen';
+      markeer('weg');
+      werkPakketBij();
+      werkUrlBij();
+      pakketSluit();
+      pakketWijzig.focus();
+    });
+  });
+  pakketDemo.addEventListener('click', function () {
+    pakketSleutel = '';
+    keuzes.weg = 'Eerst een demo';
+    markeer('weg');
+    werkPakketBij();
+    werkUrlBij();
+    pakketSluit();
+    pakketWijzig.focus();
+  });
+
   form.classList.add('is-actief', 'is-gestart');
-  toon(1, false);
+  var gevraagd = (new URLSearchParams(location.search).get('pakket') || '').toLowerCase();
+  if (pakketBekend(gevraagd)) {
+    pakketSleutel = gevraagd;
+    keuzes.weg = 'Direct beginnen';
+    markeer('weg');
+    werkPakketBij();
+    eerste = 2;
+    toon(2, false);
+  } else {
+    werkPakketBij();
+    toon(1, false);
+  }
 
   form.querySelectorAll('.aanvraag-optie').forEach(function (knop) {
     knop.addEventListener('click', function () {
       var veld = knop.getAttribute('data-veld');
       keuzes[veld] = knop.getAttribute('data-waarde');
       markeer(veld);
+      if (veld === 'weg') {
+        var hadPakket = !!pakketSleutel;
+        if (keuzes.weg === 'Eerst een demo') pakketSleutel = '';
+        werkPakketBij();
+        if (hadPakket && !pakketSleutel) werkUrlBij();
+      }
       toon(veld === 'weg' ? 2 : 3, true);
     });
   });
 
   terug.addEventListener('click', function () {
     fout.hidden = true;
-    if (nu > 1) toon(nu - 1, true);
+    if (nu > eerste) toon(nu - 1, true);
   });
 
   function samenvatting() {
     var stuk = [];
     if (keuzes.weg) stuk.push('Wil: ' + keuzes.weg);
+    if (keuzes.pakket) stuk.push('Pakket: ' + keuzes.pakket);
     if (keuzes.huidig) stuk.push('Nu: ' + keuzes.huidig);
     var tel = form.elements.telefoon.value.trim();
     if (tel) stuk.push('Telefoon: ' + tel);
@@ -114,7 +213,7 @@
     var data = new URLSearchParams(new FormData(form));
     var bericht = (data.get('bericht') || '').trim();
     var kopregel = samenvatting();
-    // De keuzes uit stap 1 en 2 en het telefoonnummer gaan ook mee in het bericht, zodat alles bij elkaar in de mail staat.
+    // De keuzes uit stap 1 en 2, het pakket en het telefoonnummer gaan ook mee in het bericht, zodat alles bij elkaar in de mail staat.
     data.set('bericht', kopregel ? '[' + kopregel + ']' + (bericht ? '\n\n' + bericht : '') : bericht);
     data.set('js', '1');
 
@@ -123,6 +222,7 @@
       .then(function (antwoord) {
         if (antwoord && antwoord.ok) {
           overzicht.textContent = '';
+          if (keuzes.pakket) rij('Pakket', keuzes.pakket);
           if (keuzes.weg) rij('Je wilt', keuzes.weg === 'Direct beginnen' ? 'Direct beginnen' : 'Eerst een demo');
           if (keuzes.huidig) rij('Nu', keuzes.huidig === 'Werkt nu bij een andere partij' ? 'Bij een andere partij' : 'Nog niet met software');
           rij('E-mail', form.elements.contact.value.trim());

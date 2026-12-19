@@ -28,8 +28,8 @@
 <link rel="apple-touch-icon" href="/img/logo/klinifant-app-icoon-180.png">
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css">
-<script src="/js/main.js" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=202612191554">
+<script src="/js/main.js?v=202612191554" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Klinifant", "url": "https://www.klinifant.nl/", "logo": "https://www.klinifant.nl/img/logo/klinifant-app-icoon-512.png", "description": "Klinifant is software voor esthetische klinieken: online boeken, agenda, medisch dossier, afrekenen, voorraad en marge.", "identifier": "KvK 42214223"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Klinifant", "url": "https://www.klinifant.nl/", "inLanguage": "nl"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Moet ik technisch zijn?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Klinifant is gemaakt voor behandelaars, niet voor IT'ers. Wij richten alles in en leggen het uit."}}, {"@type": "Question", "name": "Werkt het op mijn iPad en telefoon?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Je opent Klinifant in je browser, op computer, tablet of telefoon."}}, {"@type": "Question", "name": "Kunnen klanten online boeken op mijn website?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Je krijgt een eigen boekingspagina die gekoppeld is aan je agenda. Die zit in de prijs. Klanten zien alleen tijden die in je rooster openstaan."}}, {"@type": "Question", "name": "Kan ik mijn bestaande gegevens meenemen?", "acceptedAnswer": {"@type": "Answer", "text": "Kom je uit de oude Klinifant, dan zetten we je gegevens automatisch over. Werk je nu met Excel of een ander pakket, dan kijken we samen wat er over kan."}}, {"@type": "Question", "name": "Zit ik ergens aan vast?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Het abonnement is maandelijks opzegbaar en je gegevens blijven van jou. Stop je, dan krijg je je gegevens mee, zonder kosten."}}, {"@type": "Question", "name": "Neemt Klinifant mijn boekhouder over?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Klinifant laat je omzet, marge en voorraad zien en maakt een export naar Excel. De boekhouding en de btw-aangifte blijven bij je boekhouder."}}, {"@type": "Question", "name": "Kan ik afrekenen met Tikkie of een pinautomaat?", "acceptedAnswer": {"@type": "Answer", "text": "Je kunt afrekenen met contant, overboeking en Tikkie. Bij Tikkie staat een QR-code op het scherm. Wij stellen Tikkie voor je in via de eigen ABN AMRO-koppeling van je kliniek. Met een pinautomaat afrekenen kan niet."}}, {"@type": "Question", "name": "Werkt het als het internet even wegvalt?", "acceptedAnswer": {"@type": "Answer", "text": "Een behandeling die je aan het vastleggen bent, gaat niet verloren. Valt het internet weg, dan wordt je concept versleuteld op het apparaat bewaard en later verstuurd."}}, {"@type": "Question", "name": "Kunnen klanten zelf verzetten of afzeggen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, via de link in hun bevestigingsmail, tot 24 uur voor de afspraak. Een kuur kan een klant alleen afzeggen. Jij krijgt een melding en de afspraak past zich aan in je agenda."}}]}</script>
@@ -333,14 +333,17 @@
     <div class="prijskaart-kop"><h3>Starter</h3></div>
     <p class="zacht prijs-wie">Je werkt alleen, in je eerste jaar met Klinifant</p>
     <p class="prijs"><strong>€5</strong><span>per klant</span></p>
-    <p class="prijs-straks">Nooit meer dan €99 per maand</p>
+    <p class="prijs-straks">Overstappen naar Groei kan op elk moment</p>
     <ul class="check-lijst">
       <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> <span>Geen klanten? Geen kosten</span></li>
       <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> <span>Alleen klanten die zijn geweest tellen mee</span></li>
       <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> <span>Alle functies</span></li>
-      <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> <span>Na een jaar, of eerder: Groei</span></li>
+      <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> <span>Na een jaar ga je door met Groei</span></li>
     </ul>
-    <a class="knop knop-rand knop-breed" href="/demo/">Plan een demo</a>
+    <div class="prijskaart-acties">
+      <a class="knop knop-rand knop-breed" href="/demo/?pakket=starter">Kies Starter</a>
+      <a class="prijskaart-demo" href="/demo/">of plan eerst een demo</a>
+    </div>
   </div>
   <div class="prijskaart prijskaart-hoofd">
     <div class="prijskaart-kop"><h3>Groei</h3><span class="pil pil-teal">Past bij de meeste klinieken</span></div>
@@ -353,7 +356,10 @@
       <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> <span>Zie per arts wat je overhoudt</span></li>
       <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> <span>Balie en boekhouder gratis</span></li>
     </ul>
-    <a class="knop knop-teal knop-breed" href="/demo/">Plan een demo</a>
+    <div class="prijskaart-acties">
+      <a class="knop knop-teal knop-breed" href="/demo/?pakket=groei">Kies Groei</a>
+      <a class="prijskaart-demo" href="/demo/">of plan eerst een demo</a>
+    </div>
   </div>
   <div class="prijskaart">
     <div class="prijskaart-kop"><h3>Kliniek</h3></div>
@@ -365,7 +371,10 @@
       <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> <span>Vast aanspreekpunt</span></li>
       <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> <span>Inrichting bij jou in de kliniek</span></li>
     </ul>
-    <a class="knop knop-rand knop-breed" href="/demo/">Plan een demo</a>
+    <div class="prijskaart-acties">
+      <a class="knop knop-rand knop-breed" href="/demo/?pakket=kliniek">Kies Kliniek</a>
+      <a class="prijskaart-demo" href="/demo/">of plan eerst een demo</a>
+    </div>
   </div>
 </div>
 <p class="klein prijs-noot">Prijzen exclusief btw. Maandelijks opzegbaar. Betaal je Groei of Kliniek per jaar, dan krijg je twee maanden gratis: €990 of €1.690 per jaar.</p>
