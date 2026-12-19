@@ -988,16 +988,75 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .over-begon-kop { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 72px; align-items: center; }
 .over-begon-tekst { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .over-begon-tekst .intro, .over-begon-tekst .h2 { margin: 0; }
-.over-begon-kaart { padding: 36px; gap: 10px; }
-.over-begon-kaart strong { font-size: 56px; }
-.over-begon-kaart span { font-size: 17px; }
+.over-begon-kaart { background: var(--wit); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
 .over-begon-functies { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.over-begon-functies a { display: inline-block; background: var(--wit); border: 1px solid var(--lijn); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600; color: var(--inkt); text-decoration: none; }
+.over-begon-functies a, .over-begon-functies span { display: inline-block; background: var(--zand-licht); border: 1px solid var(--lijn); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600; color: var(--inkt); text-decoration: none; }
 .over-begon-functies a:hover { border-color: var(--teal); color: var(--teal); }
 .over-begon-functies a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .over-begon-live { padding: 28px 32px; }
 @media (max-width: 900px) {
   .over-begon-kop { grid-template-columns: minmax(0, 1fr); }
-  .over-begon-kaart { padding: 28px; }
-  .over-begon-kaart strong { font-size: 44px; }
+  .over-begon-kaart { padding: 24px; }
 }
+
+/* ---------- Aanvraag in stappen (demo of direct beginnen) ----------
+   Dezelfde look als de online boekingspagina van Klinifant, zonder agenda. */
+.aanvraag { max-width: 560px; margin: 0 auto; }
+.aanvraag-form { background: var(--zand-licht); border: 1px solid var(--lijn); border-radius: 28px; padding: clamp(22px, 4vw, 36px); display: flex; flex-direction: column; gap: 22px; }
+.aanvraag-kop { display: flex; flex-direction: column; gap: 10px; }
+.aanvraag-kop-regel { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; }
+.aanvraag-teller { font-size: 15px; color: var(--tekst-2); margin: 0; }
+.aanvraag-terug { display: inline-flex; align-items: center; gap: 4px; background: transparent; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: var(--teal); padding: 8px 12px 8px 4px; min-height: 44px; border-radius: 999px; }
+.aanvraag-terug:hover { color: var(--inkt); }
+.aanvraag-kop-regel:has(.aanvraag-terug:not([hidden])) { flex-direction: row-reverse; }
+.aanvraag-voortgang { display: flex; gap: 6px; }
+.aanvraag-voortgang i { flex: 1 1 0; height: 4px; border-radius: 999px; background: var(--lijn); transition: background-color .25s ease; }
+.aanvraag-voortgang i.is-klaar { background: var(--teal); }
+.aanvraag-titel { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 5vw, 36px); line-height: 1.1; letter-spacing: -0.02em; color: var(--inkt); margin: 0; }
+.aanvraag-titel:focus { outline: none; }
+.aanvraag-stap { display: flex; flex-direction: column; gap: 20px; }
+.aanvraag-opties { background: var(--wit); border: 1px solid var(--lijn); border-radius: 22px; padding: 0 4px; display: flex; flex-direction: column; }
+.aanvraag-optie { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; text-align: left; background: transparent; border: 0; cursor: pointer; font: inherit; color: var(--inkt); padding: 20px 18px; border-radius: 18px; }
+.aanvraag-optie + .aanvraag-optie { border-top: 1px solid var(--lijn); border-top-left-radius: 0; border-top-right-radius: 0; }
+.aanvraag-optie > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.aanvraag-optie strong { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.aanvraag-optie > span > span { font-size: 15px; color: var(--tekst-2); line-height: 1.45; }
+.aanvraag-optie > svg { flex-shrink: 0; color: var(--tekst-2); transition: transform .15s ease, color .15s ease; }
+.aanvraag-optie:hover { background: var(--zand-licht); }
+.aanvraag-optie:hover > svg { color: var(--teal); transform: translateX(3px); }
+.aanvraag-optie[aria-pressed="true"] > svg { color: var(--teal); }
+.aanvraag-optie:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+.aanvraag-noot { font-size: 14px; color: var(--tekst-2); margin: 0; }
+.aanvraag-velden { display: flex; flex-direction: column; gap: 16px; }
+.aanvraag-fout { margin: 0; font-size: 15px; font-weight: 600; color: #9B2C1F; background: #FCE9E6; border-radius: 12px; padding: 12px 14px; }
+.aanvraag-verstuur { align-self: stretch; font-size: 17px; font-weight: 700; padding: 16px 30px; }
+.aanvraag-verstuur:disabled { opacity: .7; cursor: default; transform: none; }
+.aanvraag-klaar { align-items: center; text-align: center; gap: 16px; }
+.aanvraag-vink { width: 72px; height: 72px; border-radius: 50%; background: var(--teal-soft); color: var(--teal-dark); display: flex; align-items: center; justify-content: center; }
+.aanvraag-klaar-tekst { margin: 0; font-size: 18px; color: var(--tekst-2); max-width: 420px; }
+.aanvraag-overzicht { width: 100%; margin: 4px 0 0; background: var(--wit); border: 1px solid var(--lijn); border-radius: 22px; padding: 0 4px; text-align: left; }
+.aanvraag-overzicht:empty { display: none; }
+.aanvraag-overzicht dt, .aanvraag-overzicht dd { margin: 0; }
+.aanvraag-overzicht dt { font-size: 15px; color: var(--tekst-2); padding: 14px 18px 0; }
+.aanvraag-overzicht dd { font-size: 17px; font-weight: 600; padding: 0 18px 14px; overflow-wrap: anywhere; }
+.aanvraag-overzicht dd:not(:last-child) { border-bottom: 1px solid var(--lijn); }
+.aanvraag-klaar-knoppen { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* Zonder JavaScript: alleen de gegevens (stap 3) met een korte toelichting */
+.aanvraag-form:not(.is-actief) .aanvraag-stap[data-stap="1"],
+.aanvraag-form:not(.is-actief) .aanvraag-stap[data-stap="2"],
+.aanvraag-form:not(.is-actief) .aanvraag-stap[data-stap="4"] { display: none; }
+.aanvraag-form.is-actief .aanvraag-stap { display: none; }
+.aanvraag-form.is-actief .aanvraag-stap.is-huidig { display: flex; animation: aanvraag-in .25s ease; }
+.aanvraag-form.is-actief .aanvraag-alleen-zonder-js { display: none; }
+@keyframes aanvraag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .aanvraag-form.is-actief .aanvraag-stap.is-huidig { animation: none; }
+  .aanvraag-optie > svg, .aanvraag-voortgang i { transition: none; }
+}
+@media (max-width: 520px) {
+  .aanvraag-form { border-radius: 22px; padding: 20px 16px 24px; }
+  .aanvraag-optie { padding: 18px 12px; }
+  .aanvraag-klaar-knoppen .knop { flex: 1 1 100%; }
+}
+.aanvraag [hidden] { display: none !important; }
