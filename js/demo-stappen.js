@@ -52,15 +52,14 @@
 
   function markeer(veld) {
     form.querySelectorAll('[data-veld="' + veld + '"]').forEach(function (k) {
-      k.setAttribute('aria-pressed', String(k.getAttribute('data-waarde') === keuzes[veld]));
+      k.classList.toggle('is-gekozen', k.getAttribute('data-waarde') === keuzes[veld]);
     });
   }
 
-  form.classList.add('is-actief');
+  form.classList.add('is-actief', 'is-gestart');
   toon(1, false);
 
   form.querySelectorAll('.aanvraag-optie').forEach(function (knop) {
-    knop.setAttribute('aria-pressed', 'false');
     knop.addEventListener('click', function () {
       var veld = knop.getAttribute('data-veld');
       keuzes[veld] = knop.getAttribute('data-waarde');
@@ -115,7 +114,7 @@
     var data = new URLSearchParams(new FormData(form));
     var bericht = (data.get('bericht') || '').trim();
     var kopregel = samenvatting();
-    // De keuzes uit stap 1 en 2 en het telefoonnummer gaan ook mee in het bericht (het script kent alleen naam, kliniek, contact en bericht).
+    // De keuzes uit stap 1 en 2 en het telefoonnummer gaan ook mee in het bericht, zodat alles bij elkaar in de mail staat.
     data.set('bericht', kopregel ? '[' + kopregel + ']' + (bericht ? '\n\n' + bericht : '') : bericht);
     data.set('js', '1');
 

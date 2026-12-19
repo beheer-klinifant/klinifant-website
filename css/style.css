@@ -901,9 +901,6 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
   font-style: normal; font-weight: inherit; color: inherit; white-space: normal;
 }
 
-/* Demoformulier (verstuurd via Google Apps Script) */
-.demo-formulier { background: var(--wit); border: 1px solid var(--lijn); border-radius: 24px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 18px; }
-.demo-formulier h2 { font-size: 24px; }
 .form-veld { display: flex; flex-direction: column; gap: 6px; }
 .form-veld label { font-weight: 600; font-size: 15px; color: var(--inkt); }
 .form-veld .optioneel { font-weight: 400; color: var(--tekst-2); }
@@ -911,8 +908,6 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .form-veld textarea { min-height: 110px; resize: vertical; }
 .form-veld input:focus, .form-veld textarea:focus { outline: 3px solid var(--teal-soft); border-color: var(--teal); }
 .veld-nep { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.demo-formulier .knop { align-self: flex-start; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 17px; padding: 16px 30px; }
-.demo-formulier .formulier-noot { font-size: 14px; color: var(--tekst-2); margin: 0; }
 .demo-whatsapp { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .knop-whatsapp { background: #0e7340; color: #fff; display: inline-flex; align-items: center; gap: 10px; }
 .knop-whatsapp:hover { background: #0a5a31; color: #fff; }
@@ -956,8 +951,9 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 /* Menuknop 'Plan een demo' blijft leesbaar op de demopagina zelf */
 .hoofdmenu a.knop[aria-current="page"] { color: var(--wit); }
 
-/* Demo: op de telefoon eerst het formulier, daarna wat je in de demo ziet */
-@media (max-width: 900px) { .demo-planner { order: -1; } .demo-pagina { padding-top: 40px; } }
+/* Demo: in de HTML staat het formulier eerst; op de telefoon blijft dat zo, op een breed scherm komt het rechts */
+@media (min-width: 901px) { .demo-pagina { flex-wrap: nowrap; } .demo-planner { order: 1; } }
+@media (max-width: 900px) { .demo-pagina { padding-top: 40px; } }
 
 /* Hero: compacter, met de hele keten in één regel (19-12-2026) */
 .c4-hero-tekst { padding-top: 32px; padding-bottom: 30px; gap: 16px; }
@@ -991,6 +987,7 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .over-begon-kaart { background: var(--wit); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
 .over-begon-functies { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .over-begon-functies a, .over-begon-functies span { display: inline-block; background: var(--zand-licht); border: 1px solid var(--lijn); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600; color: var(--inkt); text-decoration: none; }
+.over-begon-functies span { background: transparent; border-color: transparent; font-weight: 500; color: var(--tekst-2); padding-left: 4px; padding-right: 4px; }
 .over-begon-functies a:hover { border-color: var(--teal); color: var(--teal); }
 .over-begon-functies a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .over-begon-live { padding: 28px 32px; }
@@ -1006,9 +1003,8 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .aanvraag-kop { display: flex; flex-direction: column; gap: 10px; }
 .aanvraag-kop-regel { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; }
 .aanvraag-teller { font-size: 15px; color: var(--tekst-2); margin: 0; }
-.aanvraag-terug { display: inline-flex; align-items: center; gap: 4px; background: transparent; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: var(--teal); padding: 8px 12px 8px 4px; min-height: 44px; border-radius: 999px; }
+.aanvraag-terug { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; background: transparent; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: var(--teal); padding: 8px 12px 8px 4px; min-height: 44px; border-radius: 999px; }
 .aanvraag-terug:hover { color: var(--inkt); }
-.aanvraag-kop-regel:has(.aanvraag-terug:not([hidden])) { flex-direction: row-reverse; }
 .aanvraag-voortgang { display: flex; gap: 6px; }
 .aanvraag-voortgang i { flex: 1 1 0; height: 4px; border-radius: 999px; background: var(--lijn); transition: background-color .25s ease; }
 .aanvraag-voortgang i.is-klaar { background: var(--teal); }
@@ -1024,7 +1020,8 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .aanvraag-optie > svg { flex-shrink: 0; color: var(--tekst-2); transition: transform .15s ease, color .15s ease; }
 .aanvraag-optie:hover { background: var(--zand-licht); }
 .aanvraag-optie:hover > svg { color: var(--teal); transform: translateX(3px); }
-.aanvraag-optie[aria-pressed="true"] > svg { color: var(--teal); }
+.aanvraag-optie.is-gekozen { background: var(--teal-soft); box-shadow: inset 0 0 0 2px var(--teal); border-radius: 18px; }
+.aanvraag-optie.is-gekozen > svg { color: var(--teal-dark); }
 .aanvraag-optie:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
 .aanvraag-noot { font-size: 14px; color: var(--tekst-2); margin: 0; }
 .aanvraag-velden { display: flex; flex-direction: column; gap: 16px; }
@@ -1047,7 +1044,9 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .aanvraag-form:not(.is-actief) .aanvraag-stap[data-stap="2"],
 .aanvraag-form:not(.is-actief) .aanvraag-stap[data-stap="4"] { display: none; }
 .aanvraag-form.is-actief .aanvraag-stap { display: none; }
-.aanvraag-form.is-actief .aanvraag-stap.is-huidig { display: flex; animation: aanvraag-in .25s ease; }
+.aanvraag-form.is-actief .aanvraag-stap.is-huidig,
+.aanvraag-form.is-actief:not(.is-gestart) .aanvraag-stap[data-stap="1"] { display: flex; animation: aanvraag-in .25s ease; }
+.aanvraag-form:not(.is-actief) .aanvraag-kop { display: none; }
 .aanvraag-form.is-actief .aanvraag-alleen-zonder-js { display: none; }
 @keyframes aanvraag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
