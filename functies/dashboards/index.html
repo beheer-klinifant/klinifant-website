@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="nl">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards en boekhouding voor klinieken · Klinifant</title>
+<meta name="description" content="Dashboards met vijf tabs, vergeleken met vorig jaar, en een boekhoudoverzicht met omzet, inkoop, honorarium en brutomarge. Met Excel-export.">
+<link rel="canonical" href="https://www.klinifant.nl/functies/dashboards/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Klinifant">
+<meta property="og:title" content="Dashboards en boekhouding voor klinieken · Klinifant">
+<meta property="og:description" content="Dashboards met vijf tabs, vergeleken met vorig jaar, en een boekhoudoverzicht met omzet, inkoop, honorarium en brutomarge. Met Excel-export.">
+<meta property="og:url" content="https://www.klinifant.nl/functies/dashboards/">
+<meta property="og:image" content="https://www.klinifant.nl/img/og-klinifant.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Klinifant, software voor esthetische klinieken, met de boekingspagina op een laptop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dashboards en boekhouding voor klinieken · Klinifant">
+<meta name="twitter:description" content="Dashboards met vijf tabs, vergeleken met vorig jaar, en een boekhoudoverzicht met omzet, inkoop, honorarium en brutomarge. Met Excel-export.">
+<meta name="twitter:image" content="https://www.klinifant.nl/img/og-klinifant.png">
+<meta name="theme-color" content="#F2ECE4">
+<link rel="icon" href="/img/logo/klinifant-app-icoon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/logo/klinifant-app-icoon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/logo/klinifant-app-icoon-180.png">
+<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/main.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.klinifant.nl/"}, {"@type": "ListItem", "position": 2, "name": "Functies", "item": "https://www.klinifant.nl/functies/"}, {"@type": "ListItem", "position": 3, "name": "Dashboards en boekhouding", "item": "https://www.klinifant.nl/functies/dashboards/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Moet ik zelf iets bijhouden?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. De cijfers komen uit wat je bij het behandelen en afrekenen vastlegt."}}, {"@type": "Question", "name": "Kan ik een maand bekijken?", "acceptedAnswer": {"@type": "Answer", "text": "Dat kan nu niet. De dashboards werken per jaar, met de maanden als staven in de grafiek. Bij Boekhouding kies je wel een periode."}}, {"@type": "Question", "name": "Zien behandelaars de omzet?", "acceptedAnswer": {"@type": "Answer", "text": "Alleen als jij dat wilt. Per medewerker stel je in welke onderdelen iemand ziet. Iemand kan ook alleen de eigen cijfers zien."}}, {"@type": "Question", "name": "Werkt het met Exact of Moneybird?", "acceptedAnswer": {"@type": "Answer", "text": "Nee, er is geen koppeling. Je exporteert naar Excel en je boekhouder gaat daarmee verder."}}, {"@type": "Question", "name": "Maakt Klinifant facturen?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Klinifant legt vast wat er is afgerekend, maar maakt geen facturen en rekent geen btw uit."}}, {"@type": "Question", "name": "Hoe zit het met terugbetalingen?", "acceptedAnswer": {"@type": "Answer", "text": "Het boekhoudoverzicht laat het bedrag dat je hebt terugbetaald apart zien, naast je omzet."}}]}</script>
+</head>
+<body class="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-olifant" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="44" r="17"/><path d="M35.3 35.5 C14 24 8 58 36 54"/><path d="M64.7 35.5 C86 24 92 58 64 54"/><path d="M50 61 L50 74 C50 84 60 84 60 76"/></g></symbol>
+  <symbol id="i-vink" viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-slot" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7 V5 a2.5 2.5 0 0 1 5 0 V7"/></g></symbol>
+  <symbol id="i-ster" viewBox="0 0 16 16"><path d="M8 1.5 L10 6 L14.8 6.3 L11.1 9.4 L12.3 14.1 L8 11.5 L3.7 14.1 L4.9 9.4 L1.2 6.3 L6 6 Z" fill="currentColor"/></symbol>
+  <symbol id="i-pijl" viewBox="0 0 16 16"><path d="M3 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Klinifant, naar de homepage">
+      <span class="logo-icoon"><svg width="25" height="25" style="color:#fff" stroke-width="7"><use href="#i-olifant"/></svg></span>
+      <span class="logo-woord">klinifant</span>
+    </a>
+    <button class="menu-knop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu"><span></span></button>
+    <nav class="hoofdmenu" id="hoofdmenu" aria-label="Hoofdmenu">
+      <a href="/zo-werkt-het/">Zo werkt het</a>
+      <a href="/functies/" aria-current="page">Functies</a>
+      <a href="/prijzen/">Prijzen</a>
+      <a href="/over-ons/">Over ons</a>
+      <a href="/#vragen">Vragen</a>
+      <a class="knop knop-teal knop-klein" href="/demo/">Plan een demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhoud">
+<section class="pagina-kop">
+  <div class="wrap">
+    <nav class="kruimels" aria-label="Kruimelpad"><ol><li><a href="/">Home</a></li><li><a href="/functies/">Functies</a></li><li aria-current="page">Dashboards en boekhouding</li></ol></nav>
+    
+    <h1 class="h2">Zie hoe je kliniek ervoor staat, met dashboards en boekhouding</h1>
+    <p class="intro">De cijfers komen uit wat je toch al vastlegt bij het boeken, behandelen en afrekenen. Je hoeft niets bij te houden. Voor je boekhouder maak je een Excel-export.</p>
+    <div class="knoppen"><a class="knop knop-teal" href="/demo/">Plan een gratis demo</a><a class="knop knop-wit" href="/prijzen/">Bekijk de prijzen</a></div>
+  </div>
+</section>
+<section class="sectie">
+  <div class="wrap kolommen kolommen-midden">
+    <div class="kol">
+      <h2 class="h2">Een jaar in cijfers, naast het jaar ervoor</h2>
+      <p class="intro">Je kiest een jaar en Klinifant zet dat naast het vorige jaar. Op het tabblad Overzicht zie je bovenaan de omzet tot en met vandaag, het aantal afspraken, de omzet per afspraak, de brutomarge en het aantal nieuwe klanten. Een percentage laat zien of je meer of minder hebt dan vorig jaar.</p>
+      <ul class="check-lijst">
+        <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> Omzet en boekingen per maand, met vorig jaar als lijn ernaast</li>
+        <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> Waar je omzet vandaan komt</li>
+        <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> Hoe er is betaald, bijvoorbeeld Tikkie of contant</li>
+        <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> Filter per behandelaar</li>
+      </ul>
+    </div>
+    <div class="functie-beeld"><figure class="laptop"><div class="laptop-scherm"><img src="/img/app/laptop-dashboards.jpg" alt="Het dashboard Overzicht op een laptop: kerncijfers, omzet en boekingen per maand naast vorig jaar" width="1600" height="1000"></div><div class="laptop-voet" aria-hidden="true"></div></figure></div>
+  </div>
+</section>
+<section class="sectie bg-zand">
+  <div class="wrap">
+    <div class="sectie-kop-smal">
+      <h2 class="h2">Vijf tabs, elk met een eigen vraag</h2>
+      <p class="intro">Bovenaan het scherm wissel je tussen de tabs.</p>
+    </div>
+    <ul class="kenmerken">
+      <li class="kenmerk"><strong>Overzicht</strong><p>De kerncijfers van het jaar, de omzet en boekingen per maand en waar het geld vandaan komt.</p></li>
+      <li class="kenmerk"><strong>Klanten</strong><p>Nieuwe klanten, hoe ze je vonden en welke klanten terugkomen.</p></li>
+      <li class="kenmerk"><strong>Per behandelaar</strong><p>Dezelfde cijfers per behandelaar. Je ziet wat elke behandelaar doet en oplevert.</p></li>
+      <li class="kenmerk"><strong>Behandelingen en voorraad</strong><p>Marge per behandeling, productkosten en de waarde van je voorraad.</p></li>
+      <li class="kenmerk"><strong>Agenda</strong><p>Afspraken per dag en uur, annuleringen en no-shows.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="sectie">
+  <div class="wrap kolommen kolommen-midden">
+    <div class="kol">
+      <h2 class="h2">Per behandelaar bekijken</h2>
+      <p class="intro">Je kunt de dashboards filteren op één behandelaar, dan zie je alleen de cijfers van die persoon. Als eigenaar kun je een behandelaar ook alleen de eigen cijfers laten zien.</p>
+      <ul class="check-lijst">
+        <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> Eén behandelaar of de hele kliniek</li>
+        <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> Rechten per medewerker, ook voor de omzet</li>
+        <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> Honorarium en marge per behandelaar</li>
+      </ul>
+    </div>
+    <div class="functie-beeld"><figure class="ipad"><img src="/img/app/dashboards.jpg" alt="Het dashboard Overzicht op de iPad met kerncijfers, omzet en boekingen per maand" width="1600" height="1200" loading="lazy"></figure></div>
+  </div>
+</section>
+<section class="sectie bg-zand">
+  <div class="wrap kolommen kolommen-midden">
+    <div class="kol">
+      <h2 class="h2">Boekhouding voor jezelf en je boekhouder</h2>
+      <p class="intro">Onder Boekhouding kies je een periode en zie je de omzet, de inkoop, het honorarium, wat je hebt terugbetaald en je brutomarge. Daaronder staan de afspraken waar het uit is opgebouwd. Heb je een boekhouder, dan exporteer je de periode naar Excel.</p>
+      <ul class="check-lijst">
+        <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> Omzet, inkoop, honorarium, terugbetaald en brutomarge</li>
+        <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> Per periode te kiezen</li>
+        <li><svg width="16" height="16" style="color:var(--teal)" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg> Export naar Excel</li>
+      </ul>
+      <p class="intro">Wat Klinifant niet doet: het koppelt niet met Exact of Moneybird, maakt geen facturen en doet niets met btw. Je boekhouder krijgt de cijfers als Excel en verwerkt ze in zijn eigen pakket.</p>
+    </div>
+    <div class="functie-beeld"><figure class="ipad"><img src="/img/app/boekhouding.jpg" alt="Boekhouding: omzet, inkoop, honorarium, terugbetaald en brutomarge met de afspraken eronder" width="1600" height="1200" loading="lazy"></figure></div>
+  </div>
+</section>
+<section class="sectie">
+  <div class="wrap">
+    <div class="sectie-kop-smal">
+      <h2 class="h2">Waar je het voor gebruikt</h2>
+      <p class="intro">Een paar vragen die je met de dashboards beantwoordt, zonder iets uit te rekenen.</p>
+    </div>
+    <ul class="kenmerken">
+      <li class="kenmerk"><strong>Gaat het beter dan vorig jaar?</strong><p>De percentages naast de kerncijfers en de lijn van vorig jaar in de grafieken laten het meteen zien.</p></li>
+      <li class="kenmerk"><strong>Waar komt mijn omzet vandaan?</strong><p>Je ziet welke soort behandelingen hoeveel opleveren, en hoe klanten hebben betaald.</p></li>
+      <li class="kenmerk"><strong>Wie levert wat op?</strong><p>Kies een behandelaar en je ziet zijn of haar cijfers, los van de rest van de kliniek.</p></li>
+      <li class="kenmerk"><strong>Wat houd ik over?</strong><p>De brutomarge staat bij de kerncijfers. In de Boekhouding zie je hoe die is opgebouwd uit omzet, inkoop en honorarium.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="sectie bg-zand">
+  <div class="wrap kolommen">
+    <div class="kol" style="flex-basis:320px;gap:16px">
+      <h2 class="h2">Vragen over dashboards en boekhouding</h2>
+    </div>
+    <div class="faq">
+      <details class="vraag">
+        <summary>Moet ik zelf iets bijhouden?</summary>
+        <p>Nee. De cijfers komen uit wat je bij het behandelen en afrekenen vastlegt.</p>
+      </details>
+      <details class="vraag">
+        <summary>Kan ik een maand bekijken?</summary>
+        <p>Dat kan nu niet. De dashboards werken per jaar, met de maanden als staven in de grafiek. Bij Boekhouding kies je wel een periode.</p>
+      </details>
+      <details class="vraag">
+        <summary>Zien behandelaars de omzet?</summary>
+        <p>Alleen als jij dat wilt. Per medewerker stel je in welke onderdelen iemand ziet. Iemand kan ook alleen de eigen cijfers zien.</p>
+      </details>
+      <details class="vraag">
+        <summary>Werkt het met Exact of Moneybird?</summary>
+        <p>Nee, er is geen koppeling. Je exporteert naar Excel en je boekhouder gaat daarmee verder.</p>
+      </details>
+      <details class="vraag">
+        <summary>Maakt Klinifant facturen?</summary>
+        <p>Nee. Klinifant legt vast wat er is afgerekend, maar maakt geen facturen en rekent geen btw uit.</p>
+      </details>
+      <details class="vraag">
+        <summary>Hoe zit het met terugbetalingen?</summary>
+        <p>Het boekhoudoverzicht laat het bedrag dat je hebt terugbetaald apart zien, naast je omzet.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="wrap demo-sectie" id="demo">
+  <div class="demo-blok">
+    <div class="kol">
+      <h2 class="h2">Zie Klinifant in 30 minuten</h2>
+      <p>Een gratis demo, live in de app. Vrijblijvend.</p>
+      <a class="knop knop-wit" href="/demo/">Plan een gratis demo →</a>
+    </div>
+    <div class="demo-foto"><img src="/img/rik-demo.jpg" alt="Rik van Klinifant aan tafel met zijn laptop" width="1400" height="1050" loading="lazy"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-rij">
+      <div class="footer-merk">
+        <span class="logo-woord">klinifant</span>
+        <p style="margin-top:4px;max-width:260px;font-size:15px">Zet je kliniek op poten.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Functies">
+        <strong>Functies</strong>
+        <a href="/functies/boekingspagina/">Boekingspagina</a>
+        <a href="/functies/kliniekportaal/">Behandelen</a>
+        <a href="/functies/medisch-dossier/">Medisch dossier</a>
+        <a href="/functies/marge-voorraad/">Marge en voorraad</a>
+        <a href="/functies/mailing-marketing/">Mails en klantbinding</a>
+        <a href="/functies/dashboards/">Dashboards</a>
+        <a href="/functies/agenda/">Agenda</a>
+      </nav>
+      <nav class="footer-nav" aria-label="Klinifant">
+        <strong>Klinifant</strong>
+        <a href="/voor/startende-klinieken/">Voor startende klinieken</a>
+        <a href="/voor/bestaande-klinieken/">Voor bestaande klinieken</a>
+        <a href="/zo-werkt-het/">Zo werkt het</a>
+        <a href="/prijzen/">Prijzen</a>
+        <a href="/veiligheid-avg/">Veiligheid en AVG</a>
+        <a href="/over-ons/">Over ons</a>
+        <a href="/kennisbank/">Kennisbank</a>
+        <a href="/demo/">Demo en contact</a>
+        <a href="https://wa.me/31612090055?text=Hoi%2C%20ik%20heb%20een%20vraag%20over%20Klinifant" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+      <nav class="footer-nav" aria-label="Juridisch">
+        <strong>Juridisch</strong>
+        <a href="/voorwaarden/">Algemene voorwaarden</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/verwerkersovereenkomst/">Verwerkersovereenkomst</a>
+      </nav>
+    </div>
+    <div class="footer-onder">
+      <span>Klinifant (eenmanszaak) · Anjeliersstraat 32, 1015 NH Amsterdam · KvK 42214223</span>
+      <span>© 2026 Klinifant</span>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-knop" href="https://wa.me/31612090055?text=Hoi%2C%20ik%20heb%20een%20vraag%20over%20Klinifant" target="_blank" rel="noopener" aria-label="Stuur ons een WhatsApp-bericht (opent WhatsApp)">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zM8.6 7.3c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-1.800-.9c-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100-.3-.1-1.100-.4-2.100-1.300-.8-.7-1.300-1.500-1.400-1.800-.2-.3 0-.4.100-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4z"/></svg>
+</a>
+</body>
+</html>
