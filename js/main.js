@@ -37,3 +37,40 @@
     el.textContent = new Date().getFullYear();
   });
 })();
+
+// Demoformulier: versturen naar het Google Apps Script (mailt naar beheer@klinifant.nl).
+// Het script antwoordt met JSON; alleen bij ok gaat de bezoeker naar de bedankpagina.
+(function () {
+  var form = document.querySelector('form.demo-formulier');
+  if (!form || !window.fetch) return;
+  var knop = form.querySelector('[type="submit"]');
+  var knopTekst = knop ? knop.textContent : '';
+  function herstel() { if (knop) { knop.disabled = false; knop.textContent = knopTekst; } }
+  // Terug met de knop van de browser: de pagina komt uit de cache, zet de knop weer goed.
+  window.addEventListener('pageshow', herstel);
+  var meldingen = {
+    ongeldig: 'Vul je naam in, en een e-mailadres of telefoonnummer.',
+    limiet: 'Versturen lukt nu even niet. Stuur ons een bericht via WhatsApp, dan reageren we snel.',
+    quotum: 'Versturen lukt nu even niet. Stuur ons een bericht via WhatsApp, dan reageren we snel.'
+  };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (knop) { knop.disabled = true; knop.textContent = 'Bezig met versturen...'; }
+    var data = new URLSearchParams(new FormData(form));
+    data.set('js', '1');
+    fetch(form.action, { method: 'POST', body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (antwoord) {
+        if (antwoord && antwoord.ok) {
+          window.location.href = form.getAttribute('data-bedankt') || '/demo/bedankt/';
+          return;
+        }
+        herstel();
+        alert(meldingen[antwoord && antwoord.reden] || 'Versturen lukte niet. Probeer het nog eens, of stuur ons een bericht via WhatsApp.');
+      })
+      .catch(function () {
+        herstel();
+        alert('Versturen lukte niet. Probeer het nog eens, of stuur ons een bericht via WhatsApp.');
+      });
+  });
+})();

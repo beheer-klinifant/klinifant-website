@@ -670,14 +670,11 @@ strong.bedrag { font-size: 26px; font-weight: 600; }
 body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 
 /* Vaste demo-balk onderaan, alleen op de telefoon */
-.c4-demo-balk { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255,255,255,.96); border-top: 1px solid var(--lijn); padding: 10px 16px 14px; align-items: center; gap: 12px; }
+.c4-demo-balk { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; justify-content: space-between; background: rgba(255,255,255,.96); border-top: 1px solid var(--lijn); padding: 10px 16px 14px; align-items: center; gap: 12px; }
 .c4-demo-balk > span { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
 .c4-demo-balk strong { font-size: 14px; font-weight: 600; }
 .c4-demo-balk > span > span { font-size: 12px; color: var(--tekst-2); }
 .c4-demo-balk .knop { flex-shrink: 0; min-height: 46px; padding: 0 20px; font-size: 15px; font-weight: 700; }
-/* Netlify (gratis account) zet rechtsonder een knop van ca. 200 x 64 px: de demoknop staat daarom links en de tekst valt weg */
-.c4-demo-balk { justify-content: flex-start; }
-.c4-demo-balk > span { display: none; }
 
 /* =====================================================================
    Telefoon: volgens C4 · Mobiel
@@ -904,7 +901,7 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
   font-style: normal; font-weight: inherit; color: inherit; white-space: normal;
 }
 
-/* Demoformulier (Netlify Forms) */
+/* Demoformulier (verstuurd via Google Apps Script) */
 .demo-formulier { background: var(--wit); border: 1px solid var(--lijn); border-radius: 24px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 18px; }
 .demo-formulier h2 { font-size: 24px; }
 .form-veld { display: flex; flex-direction: column; gap: 6px; }
@@ -921,14 +918,15 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .knop-whatsapp:hover { background: #0a5a31; color: #fff; }
 .knop-whatsapp svg { flex-shrink: 0; }
 
-/* Zwevende WhatsApp-knop, boven de Netlify-badge (ca. 200 x 64 px rechtsonder) */
-.whatsapp-knop { position: fixed; right: 20px; bottom: 92px; z-index: 45; width: 56px; height: 56px; border-radius: 50%; background: #128C4A; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(21,38,43,.28); transition: transform .15s ease; }
+/* Zwevende WhatsApp-knop rechtsonder */
+.whatsapp-knop { position: fixed; right: 20px; bottom: 24px; z-index: 45; width: 56px; height: 56px; border-radius: 50%; background: #128C4A; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(21,38,43,.28); transition: transform .15s ease; }
 .whatsapp-knop:hover { transform: scale(1.06); background: #0e7340; color: #fff; }
 .whatsapp-knop:focus-visible { outline: 3px solid var(--inkt); outline-offset: 3px; }
 .whatsapp-knop svg { width: 30px; height: 30px; }
 @media (max-width: 720px) {
-  /* de vaste demo-balk (ca. 70 px) staat onderaan, de knop komt erboven, rechts */
-  .whatsapp-knop { right: 16px; bottom: 150px; }
+  /* op de homepage staat onderaan de vaste demo-balk (ca. 70 px): daar komt de knop erboven */
+  .whatsapp-knop { right: 16px; bottom: 20px; }
+  body.home .whatsapp-knop { bottom: 92px; }
 }
 
 /* Zo werkt het */
@@ -984,3 +982,22 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 
 /* Lange Nederlandse woorden afbreken in smalle kaartjes */
 .kenmerk, .vraag { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+
+/* Over ons: hoe het begon */
+.over-begon { display: flex; flex-direction: column; gap: 32px; }
+.over-begon-kop { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 72px; align-items: center; }
+.over-begon-tekst { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.over-begon-tekst .intro, .over-begon-tekst .h2 { margin: 0; }
+.over-begon-kaart { padding: 36px; gap: 10px; }
+.over-begon-kaart strong { font-size: 56px; }
+.over-begon-kaart span { font-size: 17px; }
+.over-begon-functies { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.over-begon-functies a { display: inline-block; background: var(--wit); border: 1px solid var(--lijn); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600; color: var(--inkt); text-decoration: none; }
+.over-begon-functies a:hover { border-color: var(--teal); color: var(--teal); }
+.over-begon-functies a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.over-begon-live { padding: 28px 32px; }
+@media (max-width: 900px) {
+  .over-begon-kop { grid-template-columns: minmax(0, 1fr); }
+  .over-begon-kaart { padding: 28px; }
+  .over-begon-kaart strong { font-size: 44px; }
+}
