@@ -28,8 +28,8 @@
 <link rel="apple-touch-icon" href="/img/logo/klinifant-app-icoon-180.png">
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=202612191554">
-<script src="/js/main.js?v=202612191554" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=202612191603">
+<script src="/js/main.js?v=202612191603" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Klinifant", "url": "https://www.klinifant.nl/", "logo": "https://www.klinifant.nl/img/logo/klinifant-app-icoon-512.png", "description": "Klinifant is software voor esthetische klinieken: online boeken, agenda, medisch dossier, afrekenen, voorraad en marge.", "identifier": "KvK 42214223"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Klinifant", "url": "https://www.klinifant.nl/", "inLanguage": "nl"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Moet ik technisch zijn?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Klinifant is gemaakt voor behandelaars, niet voor IT'ers. Wij richten alles in en leggen het uit."}}, {"@type": "Question", "name": "Werkt het op mijn iPad en telefoon?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Je opent Klinifant in je browser, op computer, tablet of telefoon."}}, {"@type": "Question", "name": "Kunnen klanten online boeken op mijn website?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Je krijgt een eigen boekingspagina die gekoppeld is aan je agenda. Die zit in de prijs. Klanten zien alleen tijden die in je rooster openstaan."}}, {"@type": "Question", "name": "Kan ik mijn bestaande gegevens meenemen?", "acceptedAnswer": {"@type": "Answer", "text": "Kom je uit de oude Klinifant, dan zetten we je gegevens automatisch over. Werk je nu met Excel of een ander pakket, dan kijken we samen wat er over kan."}}, {"@type": "Question", "name": "Zit ik ergens aan vast?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Het abonnement is maandelijks opzegbaar en je gegevens blijven van jou. Stop je, dan krijg je je gegevens mee, zonder kosten."}}, {"@type": "Question", "name": "Neemt Klinifant mijn boekhouder over?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Klinifant laat je omzet, marge en voorraad zien en maakt een export naar Excel. De boekhouding en de btw-aangifte blijven bij je boekhouder."}}, {"@type": "Question", "name": "Kan ik afrekenen met Tikkie of een pinautomaat?", "acceptedAnswer": {"@type": "Answer", "text": "Je kunt afrekenen met contant, overboeking en Tikkie. Bij Tikkie staat een QR-code op het scherm. Wij stellen Tikkie voor je in via de eigen ABN AMRO-koppeling van je kliniek. Met een pinautomaat afrekenen kan niet."}}, {"@type": "Question", "name": "Werkt het als het internet even wegvalt?", "acceptedAnswer": {"@type": "Answer", "text": "Een behandeling die je aan het vastleggen bent, gaat niet verloren. Valt het internet weg, dan wordt je concept versleuteld op het apparaat bewaard en later verstuurd."}}, {"@type": "Question", "name": "Kunnen klanten zelf verzetten of afzeggen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, via de link in hun bevestigingsmail, tot 24 uur voor de afspraak. Een kuur kan een klant alleen afzeggen. Jij krijgt een melding en de afspraak past zich aan in je agenda."}}]}</script>
@@ -58,6 +58,7 @@
       <a href="/prijzen/">Prijzen</a>
       <a href="/over-ons/">Over ons</a>
       <a href="/#vragen">Vragen</a>
+      <a class="menu-inloggen" href="https://app.klinifant.nl/">Inloggen</a>
       <a class="knop knop-teal knop-klein" href="/demo/">Plan een demo</a>
     </nav>
   </div>
@@ -113,54 +114,9 @@
   </div>
 </section>
 
-<section id="agenda" class="c4-sectie">
-  <div class="wrap c4-twee">
-    <div class="c4-twee-tekst">
-      <h2 class="h2">Eerst je rooster, dan de agenda</h2>
-      <p class="intro">Per behandelaar zet je in het rooster wanneer die werkt. Dat doe je één keer als patroon: elke week, om de week of elke maand, tot een jaar vooruit. De tijden die je hier openzet, kunnen je klanten precies zo online boeken.</p>
-      <ul class="check-lijst c4-lijst">
-        <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Meerdere blokken per dag, bijvoorbeeld ochtend en avond</li>
-        <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Vakantie, een vrije dag of korter werken zet je er gewoon bij</li>
-        <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Is de hele kliniek gesloten, dan blokkeer je alle behandelaars in één keer</li>
-        <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Kijk per dag (een kolom per behandelaar) of per week, en filter op behandelaar</li>
-        <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Verzetten doe je door de afspraak te slepen. Je kiest zelf of de klant een mail krijgt</li>
-      </ul>
-      <p><a class="tekstlink" href="/functies/agenda/">Bekijk agenda en rooster<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></a> &nbsp; <a class="tekstlink" href="/functies/boekingspagina/">Bekijk de boekingspagina<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></a></p>
-    </div>
-    <div class="c4-boek-beeld">
-      <figure class="ipad c4-boek-hoofd"><img src="/img/app/rooster.jpg" alt="Het rooster per behandelaar met de werktijden van de week" width="1600" height="1200" loading="lazy"></figure>
-      <figure class="ipad c4-boek-klein"><img src="/img/app/slepen.jpg" alt="Een afspraak verzetten door te slepen, met de keuze om de klant te mailen" width="1600" height="1200" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
-<section id="boeken" class="c4-wit">
-  <div class="wrap c4-twee">
-    <div class="c4-twee-tekst">
-      <h2 class="h2">Klanten boeken zelf een tijd op je eigen website</h2>
-      <p class="intro">De boekingspagina laat alleen tijden zien die in je rooster openstaan en waar nog geen afspraak staat. Je klant kiest een tijd, en de afspraak staat meteen in je agenda.</p>
-      <ul class="check-lijst c4-lijst">
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Op je eigen website, of als link in je bio. Je klant kiest een behandeling, een behandelaar (of de eerste die vrij is), een dag en een tijd</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Met jouw behandelingen en prijzen, en jouw regels per behandeling: duur, minimaal vooraf en hoe ver vooruit</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Verzetten en afzeggen doet de klant zelf via de mail, tot 24 uur vooraf</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Een seintje op je telefoon als er iemand boekt</li>
-      </ul>
-      <p><a class="tekstlink" href="/functies/boekingspagina/">Bekijk de boekingspagina<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></a></p>
-    </div>
-    <div class="c4-boeken-beeld">
-      <figure class="laptop"><div class="laptop-scherm"><img src="/img/app/laptop-boeken.jpg" alt="De boekingspagina van Klinifant op de website van een kliniek" width="1600" height="1000" loading="lazy"></div><div class="laptop-voet" aria-hidden="true"></div></figure>
-      <figure class="telefoon"><img src="/img/app/tel-boeken-2.jpg" alt="Een klant kiest op de telefoon een dag en tijd" width="780" height="1688" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
-<section id="werkt" class="c4-werkt">
+<!-- Het filmpje op de hoofdpagina. Nieuwe video of aanpassing? Pas hier alleen bron (src), startbeeld (poster), ondertitels (track) en bijschrift (figcaption) aan. De rest van de pagina verandert niet. -->
+<section id="werkt" class="c4-film">
   <div class="wrap">
-    <div class="c4-kop-midden">
-      <p class="label">Zo werkt het</p>
-      <h2 class="h2">Zo loopt een afspraak in Klinifant</h2>
-    </div>
-
     <figure class="c4-video" id="video">
       <video controls preload="none" playsinline poster="/img/video-startbeeld.jpg" width="1920" height="1080" aria-label="Video: zo werkt een behandeling met Klinifant">
         <source src="/video/klinifant-zo-werkt-het.mp4" type="video/mp4">
@@ -169,127 +125,80 @@
       </video>
       <figcaption>Bekijk in ruim een minuut hoe een behandeling met Klinifant loopt, van binnenkomst tot nazorg.</figcaption>
     </figure>
-
-    <article class="c4-stap">
-      <div class="c4-stap-tekst">
-        <span class="c4-stap-nr">1. Voor de behandeling</span>
-        <h3 class="c4-h3">Je weet wie er komt en wat je vorige keer deed</h3>
-        <p class="zacht"><span class="alleen-desktop">Online boekingen staan vanzelf in je agenda. </span>Je opent het dossier en ziet de vorige behandeling, met hoeveel eenheden.</p>
-        <ul class="check-lijst c4-lijst alleen-desktop">
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>De daglijst per behandelaar, met de klant erbij</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Consent, eerdere behandelingen en foto's bij de hand</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Een 'Let op' die je niet kunt missen</li>
-        </ul>
-      </div>
-      <div class="c4-stap-beeld"><figure class="ipad "><img src="/img/app/behandelen.jpg" alt="Behandelen in Klinifant: de daglijst en het dossier met een waarschuwing, de vorige behandeling en de getekende formulieren" width="1600" height="1200" loading="lazy"></figure></div>
-    </article>
-
-    <article class="c4-stap c4-stap-om">
-      <div class="c4-stap-tekst">
-        <span class="c4-stap-nr">2. Consent en anamnese</span>
-        <h3 class="c4-h3">De klant vult consent en anamnese zelf in op de iPad</h3>
-        <p class="zacht"><span class="alleen-desktop">Zonder papier, in het Nederlands of Engels. Alles komt direct in het dossier.</span><span class="alleen-mobiel">Zonder papier. Alles komt direct in het dossier.</span></p>
-        <ul class="check-lijst c4-lijst alleen-desktop">
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Via een eenmalige link, in een aparte omgeving buiten je dossiers</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Stap voor stap, zodat niemand iets overslaat</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Met handtekening, als pdf in het dossier</li>
-        </ul>
-      </div>
-      <div class="c4-stap-beeld"><figure class="ipad "><img src="/img/app/formulier.jpg" alt="Het klantscherm op de iPad: de klant beantwoordt zelf de gezondheidsvragen" width="1600" height="1200" loading="lazy"></figure></div>
-    </article>
-
-    <article class="c4-stap">
-      <div class="c4-stap-tekst">
-        <span class="c4-stap-nr">3. Foto's</span>
-        <h3 class="c4-h3">Foto's van voor en na staan bij de juiste klant</h3>
-        <p class="zacht">Je maakt de foto met de iPad, tijdens de afspraak. Hij staat meteen bij de juiste klant, met de datum erbij.</p>
-        <ul class="check-lijst c4-lijst alleen-desktop">
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Laat je klant zelf zien wat er is veranderd</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>De foto's van eerdere keren bij de hand</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Je ziet of er toestemming is voor foto's</li>
-        </ul>
-      </div>
-      <div class="c4-stap-beeld"><figure class="ipad "><img src="/img/app/fotos.jpg" alt="Het tabblad Foto's van een klant: voor- en nafoto's met de datum" width="1600" height="1200" loading="lazy"></figure></div>
-    </article>
-
-    <article class="c4-stap c4-stap-om">
-      <div class="c4-stap-tekst">
-        <span class="c4-stap-nr">4. Afrekenen</span>
-        <h3 class="c4-h3">Je legt de behandeling vast en rekent af</h3>
-        <p class="zacht">Zones, eenheden, product en lotnummer in een paar tikken. Bij afronden gaat het gebruik van je voorraad af en worden je cijfers bijgewerkt.</p>
-        <ul class="check-lijst c4-lijst alleen-desktop">
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Contant, overboeking of Tikkie met een QR-code op het scherm</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Je ziet ernaast wat je de vorige keer deed</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Lotnummer is verplicht, zodat je altijd weet wat je gebruikte</li>
-        </ul>
-      </div>
-      <div class="c4-stap-beeld"><figure class="ipad "><img src="/img/app/afrekenen.jpg" alt="Afrekenen: de behandelingen met bedragen, de combinatiekorting en de betaalwijze" width="1600" height="1200" loading="lazy"></figure></div>
-    </article>
-    <article class="c4-stap">
-      <div class="c4-stap-tekst">
-        <span class="c4-stap-nr">5. Vervolg</span>
-        <h3 class="c4-h3">De volgende afspraak plan je meteen in</h3>
-        <p class="zacht">De laatste stap van het behandelen is het vervolg: een volgende afspraak of een nacontrole, en dan de volgende klant. De nazorgmail gaat vanzelf een halfuur na afronden.</p>
-        <ul class="check-lijst c4-lijst alleen-desktop">
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Volgende afspraak of nacontrole inplannen terwijl de klant er nog zit</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Nazorg per soort behandeling, elke mail apart aan of uit</li>
-          <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Later volgt een herinnering na 12 weken en, bij een tevreden klant, een reviewverzoek</li>
-        </ul>
-      </div>
-      <div class="c4-stap-beeld"><figure class="ipad "><img src="/img/app/vervolg.jpg" alt="Stap Vervolg: de volgende afspraak inplannen" width="1600" height="1200" loading="lazy"></figure></div>
-    </article>
   </div>
 </section>
 
-<section id="boekhouding" class="c4-wit">
-  <div class="wrap c4-twee">
-    <div class="c4-twee-tekst">
-      <h2 class="h2">Zie wat je overhoudt na inkoop en honorarium</h2>
-      <p class="intro">Je ziet je omzet, en ook wat er overblijft. Per behandeling en per behandelaar. Je boekhouder krijgt een export naar Excel.</p>
-      <ul class="check-lijst c4-lijst">
-        <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Omzet komt automatisch uit je behandelingen</li>
-        <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Inkoop uit het echte gebruik, honorarium per behandelaar</li>
-        <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Voorraad die vanzelf meetelt, met lotnummers en houdbaarheid</li>
-        <li><svg width="16" height="16" stroke-width="2" aria-hidden="true"><use href="#i-vink"/></svg>Export naar Excel voor je boekhouder</li>
-      </ul>
+
+<section id="stappen" class="c4-plan">
+  <div class="wrap">
+    <div class="c4-kop-midden">
+      <p class="label">Zo werkt het</p>
+      <h2 class="h2">Zo loopt een afspraak in Klinifant</h2>
+      <p class="intro">Kies een stap en lees hoe die werkt.</p>
     </div>
-    <div class="c4-boek-beeld">
-      <figure class="ipad c4-boek-hoofd"><img src="/img/app/boekhouding.jpg" alt="Boekhouding: omzet, inkoopkosten, honorarium en brutomarge van de maand" width="1600" height="1200" loading="lazy"></figure>
-      <figure class="ipad c4-boek-klein"><img src="/img/app/voorraad.jpg" alt="Voorraad per product, met lotnummers en verbruik" width="1600" height="1200" loading="lazy"></figure>
-    </div>
+    <ol class="c4-plan-lijst">
+      <li>
+        <a class="c4-plan-stap" href="/functies/boekingspagina/">
+          <span class="c4-plan-nr" aria-hidden="true">1</span>
+          <span class="c4-plan-wat">Online boeken</span>
+          <strong class="c4-plan-titel">Je klant boekt zelf een tijd</strong>
+          <span class="c4-plan-tekst">Alleen tijden die in je rooster openstaan. De afspraak staat meteen in je agenda.</span>
+          <span class="c4-plan-meer">Lees meer<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="c4-plan-stap" href="/functies/agenda/">
+          <span class="c4-plan-nr" aria-hidden="true">2</span>
+          <span class="c4-plan-wat">Rooster en agenda</span>
+          <strong class="c4-plan-titel">Je ziet wie er komt</strong>
+          <span class="c4-plan-tekst">Per behandelaar, per dag of per week. Verzetten doe je door de afspraak te slepen.</span>
+          <span class="c4-plan-meer">Lees meer<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="c4-plan-stap" href="/functies/medisch-dossier/">
+          <span class="c4-plan-nr" aria-hidden="true">3</span>
+          <span class="c4-plan-wat">Dossier en consent</span>
+          <strong class="c4-plan-titel">Consent zonder papier</strong>
+          <span class="c4-plan-tekst">De klant vult het in op de iPad en tekent. Foto's staan bij de juiste klant.</span>
+          <span class="c4-plan-meer">Lees meer<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="c4-plan-stap" href="/functies/kliniekportaal/">
+          <span class="c4-plan-nr" aria-hidden="true">4</span>
+          <span class="c4-plan-wat">Behandelen en afrekenen</span>
+          <strong class="c4-plan-titel">Je legt vast en rekent af</strong>
+          <span class="c4-plan-tekst">Zones, eenheden, product en lotnummer in een paar tikken. Daarna reken je af.</span>
+          <span class="c4-plan-meer">Lees meer<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="c4-plan-stap" href="/functies/mailing-marketing/">
+          <span class="c4-plan-nr" aria-hidden="true">5</span>
+          <span class="c4-plan-wat">Mails en vervolg</span>
+          <strong class="c4-plan-titel">De nazorg gaat vanzelf</strong>
+          <span class="c4-plan-tekst">Een halfuur na afronden krijgt de klant de nazorgmail. Later volgt een herinnering.</span>
+          <span class="c4-plan-meer">Lees meer<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="c4-plan-stap" href="/functies/marge-voorraad/">
+          <span class="c4-plan-nr" aria-hidden="true">6</span>
+          <span class="c4-plan-wat">Voorraad en cijfers</span>
+          <strong class="c4-plan-titel">Je cijfers kloppen meteen</strong>
+          <span class="c4-plan-tekst">Het gebruik gaat van je voorraad af. Je ziet wat je overhoudt per behandeling.</span>
+          <span class="c4-plan-meer">Lees meer<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></span>
+        </a>
+      </li>
+    </ol>
+    <p class="c4-plan-links">
+      <a class="tekstlink" href="/zo-werkt-het/">Een hele werkdag stap voor stap<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></a>
+      <a class="tekstlink" href="/functies/">Alle functies<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></a>
+    </p>
   </div>
 </section>
 
-<section class="c4-sectie">
-  <div class="wrap c4-duo">
-    <div class="c4-duo-kaart">
-      <h3 class="c4-h3">Zie hoe je kliniek ervoor staat</h3>
-      <p class="zacht">Omzet, marge en nieuwe klanten, vergeleken met vorig jaar. Per behandelaar en per behandeling.</p>
-      <div class="c4-duo-foto"><figure class="ipad "><img src="/img/app/dashboards.jpg" alt="Dashboard Overzicht: omzet en boekingen per maand, naast vorig jaar" width="1600" height="1200" loading="lazy"></figure></div>
-    </div>
-    <div class="c4-duo-kaart">
-      <h3 class="c4-h3">Klanten die terugkomen</h3>
-      <p class="zacht">Nazorg, een herinnering na 12 weken, een verjaardagsmail en een reviewverzoek als de klant tevreden is. Je mails gaan vanuit de eigen Gmail van je kliniek, en je zet elke mail apart aan of uit.</p>
-      <div class="c4-duo-foto"><figure class="ipad "><img src="/img/app/mails.jpg" alt="Mails en klantbinding: automatische mails, elk apart aan of uit" width="1600" height="1200" loading="lazy"></figure></div>
-    </div>
-  </div>
-</section>
-
-<section class="c4-sectie">
-  <div class="wrap c4-twee c4-twee-boven">
-    <div class="c4-twee-tekst">
-      <h2 class="h2">Je gegevens zijn veilig opgeslagen en overal bereikbaar</h2>
-      <p class="intro">Je opent Klinifant gewoon in je browser, op computer, tablet of telefoon. Je gegevens blijven van jou.</p>
-      <p><a class="tekstlink" href="/veiligheid-avg/">Alles over veiligheid en de AVG<svg width="16" height="16" aria-hidden="true"><use href="#i-pijl"/></svg></a></p>
-    </div>
-    <ul class="c4-veilig">
-      <li><span class="c4-veilig-icoon"><svg width="16" height="16" stroke-width="2.2" aria-hidden="true"><use href="#i-vink"/></svg></span><span><strong>Opgeslagen in Nederland</strong><span>Versleuteld, in een datacentrum van Google Cloud in Nederland.</span></span></li>
-      <li><span class="c4-veilig-icoon"><svg width="16" height="16" stroke-width="2.2" aria-hidden="true"><use href="#i-vink"/></svg></span><span><strong>Eigen inlog voor iedereen</strong><span>Op de gedeelde iPad meld je je aan met een pincode.</span></span></li>
-      <li><span class="c4-veilig-icoon"><svg width="16" height="16" stroke-width="2.2" aria-hidden="true"><use href="#i-vink"/></svg></span><span><strong>Rechten per medewerker</strong><span>Een behandelaar ziet alleen wat nodig is. De eigenaar ziet alles.</span></span></li>
-      <li><span class="c4-veilig-icoon"><svg width="16" height="16" stroke-width="2.2" aria-hidden="true"><use href="#i-vink"/></svg></span><span><strong>Logboek en back-up</strong><span>We leggen vast wie wat wijzigde. Elke dag een back-up.</span></span></li>
-    </ul>
-  </div>
-</section>
 
 <section id="team" class="c4-sectie">
   <div class="wrap c4-team">

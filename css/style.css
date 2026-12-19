@@ -1084,3 +1084,49 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .aanvraag-form.is-actief.pakket-eerst:not(.is-gestart) .aanvraag-stap[data-stap="1"] { display: none; }
 .aanvraag-form.is-actief.pakket-eerst:not(.is-gestart) .aanvraag-stap[data-stap="2"] { display: flex; animation: none; }
 .aanvraag-form.pakket-eerst:not(.is-gestart) .aanvraag-kop { visibility: hidden; }
+
+/* ---------- Hoofdpagina: filmplek en stappenplan ---------- */
+.c4-film .wrap { padding-top: 24px; padding-bottom: 72px; }
+.c4-film .c4-video { margin: 0 auto; }
+.c4-plan { background: var(--wit); }
+.c4-plan .wrap { padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 48px; }
+.c4-plan .h2 { font-size: clamp(34px, 4.2vw, 54px); }
+.c4-plan-lijst { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.c4-plan-lijst li { display: flex; }
+.c4-plan-stap { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 26px; background: var(--zand-licht); border: 1px solid var(--lijn); border-radius: 24px; color: var(--inkt); text-decoration: none; transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+.c4-plan-stap:hover { color: var(--inkt); border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 24px 40px -30px rgba(21, 38, 43, .45); }
+.c4-plan-stap:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.c4-plan-nr { width: 36px; height: 36px; border-radius: 50%; background: var(--teal); color: var(--wit); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+.c4-plan-wat { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-top: 4px; }
+.c4-plan-titel { font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.12; }
+.c4-plan-tekst { color: var(--tekst-2); font-size: 16px; line-height: 1.5; }
+.c4-plan-meer { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--teal); }
+.c4-plan-stap:hover .c4-plan-meer { gap: 12px; }
+.c4-plan-meer svg { transition: transform .15s ease; }
+.c4-plan-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; margin: 0; }
+@media (max-width: 960px) {
+  .c4-plan-lijst { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .c4-film .wrap { padding-top: 8px; padding-bottom: 40px; }
+  .c4-plan .wrap { padding-top: 48px; padding-bottom: 48px; gap: 24px; }
+  .c4-plan .c4-kop-midden { align-items: flex-start; text-align: left; gap: 6px; }
+  .c4-plan .h2 { font-size: 34px; line-height: 1.06; }
+  .c4-plan-lijst { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .c4-plan-stap { padding: 20px; border-radius: 20px; gap: 8px; }
+  .c4-plan-titel { font-size: 23px; }
+  .c4-plan-links { justify-content: flex-start; flex-direction: column; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c4-plan-stap, .c4-plan-stap:hover { transition: none; transform: none; }
+}
+
+/* Kopbalk: inloggen voor klinieken (naar app.klinifant.nl) */
+@media (min-width: 861px) {
+  .hoofdmenu .menu-inloggen { padding-left: 20px; border-left: 1px solid var(--lijn); }
+}
+@media (min-width: 861px) and (max-width: 960px) {
+  .hoofdmenu { gap: 8px 18px; }
+  .hoofdmenu a { white-space: nowrap; }
+  .hoofdmenu .menu-inloggen { padding-left: 14px; }
+}
