@@ -835,19 +835,15 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .prijzen-drie .prijs-wie { min-height: 3em; }
 .prijs-straks { color: var(--perzik-tekst); font-weight: 600; margin-top: -6px; }
 .prijzen-drie .check-lijst li { align-items: flex-start; }
-.prijzen-drie .check-lijst svg, .eerste-tien .check-lijst svg { flex-shrink: 0; margin-top: 4px; }
+.prijzen-drie .check-lijst svg { flex-shrink: 0; margin-top: 4px; }
 .prijzen-drie .knop { margin-top: auto; }
 .knop-rand { background: transparent; color: var(--teal); box-shadow: inset 0 0 0 1.5px var(--teal); }
 .knop-rand:hover { background: var(--teal-soft); color: var(--teal-dark); }
 .prijs-noot { text-align: center; max-width: 760px; margin: 20px auto 0; }
 .c4-prijzen .prijs-noot { margin-top: 0; }
-.eerste-tien { margin: 56px auto 0; max-width: 1160px; background: var(--perzik-soft); border-radius: 30px; padding: clamp(24px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 24px 48px; }
-.eerste-tien .h2 { font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 12px; }
-.eerste-tien .check-lijst li { align-items: flex-start; }
 @media (max-width: 960px) {
   .prijzen-drie, .c4-prijzen .prijzen-drie { grid-template-columns: minmax(0, 520px); }
   .prijzen-drie .prijs-wie { min-height: 0; }
-  .eerste-tien { grid-template-columns: 1fr; max-width: 520px; margin-top: 32px; }
 }
 
 /* Het team (16 december 2026) */
@@ -1073,12 +1069,6 @@ body:not(.home) .demo-sectie { padding-top: var(--sectie); }
 .aanvraag-pakket-keuze button.is-gekozen { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
 .aanvraag-pakket-keuze .aanvraag-pakket-demo { border-style: dashed; font-weight: 500; color: var(--tekst-2); }
 
-/* De Eerste Tien: teller met plekken */
-.eerste-tien .teller { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 18px 0 0; font-size: 16px; color: var(--inkt); }
-.teller-stippen { display: inline-flex; gap: 5px; }
-.teller-stippen span { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--perzik-tekst); }
-.teller-stippen span.vol { background: var(--perzik-tekst); }
-.teller-tekst strong { font-weight: 700; }
 
 /* Via de prijskaarten (?pakket=...): meteen stap 2 tonen, zonder even stap 1 */
 .aanvraag-form.is-actief.pakket-eerst:not(.is-gestart) .aanvraag-stap[data-stap="1"] { display: none; }

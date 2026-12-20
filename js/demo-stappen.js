@@ -24,13 +24,13 @@
   // Zonder prototype, zodat ?pakket=constructor niet als pakket telt.
   var pakketten = Object.create(null);
   pakketten.starter = 'Starter';
-  pakketten.groei = 'Groei';
   pakketten.kliniek = 'Kliniek';
+  pakketten['kliniek-plus'] = 'Kliniek Plus';
   var pakketSleutel = '';
   var pakketGezien = false;
   var pakketDemo = form.querySelector('[data-geen-pakket]');
   var nu = 1;
-  // Komt iemand binnen met ?pakket=groei (vanaf de prijskaarten), dan is stap 1 niet meer nodig.
+  // Komt iemand binnen met ?pakket=kliniek (vanaf de prijskaarten), dan is stap 1 niet meer nodig.
   var eerste = 1;
 
   var meldingen = {

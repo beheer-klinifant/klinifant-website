@@ -28,8 +28,10 @@
 <link rel="apple-touch-icon" href="/img/logo/klinifant-app-icoon-180.png">
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=202612191715">
-<script src="/js/main.js?v=202612191715" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=202612201744">
+<link rel="stylesheet" href="/css/cookies.css?v=202612201744">
+<script src="/js/main.js?v=202612201744" defer></script>
+<script src="/js/meting.js?v=202612201744" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.klinifant.nl/"}, {"@type": "ListItem", "position": 2, "name": "Demo", "item": "https://www.klinifant.nl/demo/"}]}</script>
 </head>
 <body class="">
@@ -76,7 +78,7 @@
   <div class="demo-planner">
     <div class="aanvraag" data-aanvraag>
   <form class="aanvraag-form" name="aanvraag" method="POST" action="https://script.google.com/macros/s/AKfycbyWzyaNiS7G1uz8GH4sCQN0y1oKuxKMMsOgznHe95S6EYVPK84w1Y1mDwWTURmmYj_qkQ/exec">
-    <script>if(window.fetch){var f=document.currentScript.parentNode;f.classList.add("is-actief");if(/[?&]pakket=(starter|groei|kliniek)(&|#|$)/i.test(location.search))f.classList.add("pakket-eerst")}</script>
+    <script>if(window.fetch){var f=document.currentScript.parentNode;f.classList.add("is-actief");if(/[?&]pakket=(starter|kliniek|kliniek-plus)(&|#|$)/i.test(location.search))f.classList.add("pakket-eerst")}</script>
     <input type="hidden" name="pakket" value="">
     <p class="veld-nep" aria-hidden="true"><label>Dit veld niet invullen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
@@ -90,8 +92,8 @@
         <p class="aanvraag-pakket-regel" aria-live="polite">Je kiest: <strong data-pakket-naam></strong> <button type="button" class="aanvraag-pakket-wijzig" data-pakket-wijzig aria-expanded="false" aria-controls="aanvraag-pakket-keuze">Wijzigen</button></p>
         <div class="aanvraag-pakket-keuze" id="aanvraag-pakket-keuze" role="group" aria-label="Kies een pakket" data-pakket-keuze hidden>
           <button type="button" data-kies-pakket="starter">Starter</button>
-          <button type="button" data-kies-pakket="groei">Groei</button>
           <button type="button" data-kies-pakket="kliniek">Kliniek</button>
+          <button type="button" data-kies-pakket="kliniek-plus">Kliniek Plus</button>
           <button type="button" class="aanvraag-pakket-demo" data-geen-pakket>Liever eerst een demo</button>
         </div>
       </div>
@@ -129,7 +131,7 @@
 
     <section class="aanvraag-stap aanvraag-stap-gegevens" data-stap="3">
       <h2 class="aanvraag-titel" id="aanvraag-k3" tabindex="-1">Waar bereiken we je?</h2>
-      <p class="aanvraag-noot aanvraag-alleen-zonder-js">Schrijf bij je bericht of je eerst een demo wilt of direct wilt beginnen (en dan welk pakket: Starter, Groei of Kliniek), en of je nu al met software werkt.</p>
+      <p class="aanvraag-noot aanvraag-alleen-zonder-js">Schrijf bij je bericht of je eerst een demo wilt of direct wilt beginnen (en dan welk pakket: Starter, Kliniek of Kliniek Plus), en of je nu al met software werkt.</p>
       <div class="aanvraag-velden">
         <div class="form-veld">
           <label for="aanvraag-naam">Naam</label>
@@ -170,7 +172,7 @@
     </section>
   </form>
 </div>
-<script src="/js/demo-stappen.js?v=202612191715" defer></script>
+<script src="/js/demo-stappen.js?v=202612201744" defer></script>
 
     <div class="demo-whatsapp">
       <p class="zacht" style="margin:0">Liever even appen? Stuur ons een bericht, dan regelen we het daar.</p>
@@ -216,6 +218,8 @@
         <a href="/voor/bestaande-klinieken/">Voor bestaande klinieken</a>
         <a href="/zo-werkt-het/">Zo werkt het</a>
         <a href="/prijzen/">Prijzen</a>
+        <a href="/margecheck/">Margecheck</a>
+        <a href="/overstappen/">Overstappen</a>
         <a href="/veiligheid-avg/">Veiligheid en AVG</a>
         <a href="/over-ons/">Over ons</a>
         <a href="/kennisbank/">Kennisbank</a>
@@ -226,6 +230,7 @@
         <strong>Juridisch</strong>
         <a href="/voorwaarden/">Algemene voorwaarden</a>
         <a href="/privacy/">Privacy</a>
+        <a href="/privacy/#cookies" data-cookie-instellingen>Cookie-instellingen</a>
         <a href="/verwerkersovereenkomst/">Verwerkersovereenkomst</a>
       </nav>
     </div>

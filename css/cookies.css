@@ -1,0 +1,55 @@
+/* Klinifant: cookiebanner (zie static/js/meting.js). Gebruikt de kleuren uit style.css. */
+
+.kl-cookie {
+  position: fixed; left: 20px; bottom: 20px; z-index: 60;
+  width: min(460px, calc(100vw - 40px));
+  max-height: calc(100vh - 40px); overflow-y: auto;
+  background: var(--wit); color: var(--inkt);
+  border: 1px solid var(--lijn); border-radius: 20px;
+  box-shadow: 0 24px 50px -24px rgba(21,38,43,.5);
+  animation: kl-cookie-in .25s ease-out;
+}
+.kl-cookie[hidden], .kl-cookie-status[hidden], .kl-cookie-sluit[hidden] { display: none; }
+.kl-cookie:focus { outline: none; }
+.kl-cookie:focus-visible { outline: 3px solid var(--inkt); outline-offset: 3px; }
+body.kl-cookie-open { padding-bottom: var(--kl-cookie-hoogte, 0); }
+html.kl-cookie-open { scroll-padding-bottom: calc(var(--kl-cookie-hoogte, 0px) + 24px); }
+#inhoud:focus { outline: none; }
+
+.kl-cookie-kader { padding: 22px 22px 20px; }
+.kl-cookie-titel { margin: 0 0 8px; font-family: var(--serif); font-size: 21px; line-height: 1.25; font-weight: 500; }
+.kl-cookie-tekst { margin: 0; font-size: 15px; line-height: 1.55; color: var(--tekst-2); }
+.kl-cookie-tekst a { color: var(--teal); font-weight: 600; }
+.kl-cookie-tekst a:hover { color: var(--inkt); }
+.kl-cookie-status { margin: 12px 0 0; font-size: 14px; font-weight: 600; color: var(--inkt); }
+
+/* Accepteren en Weigeren zijn even groot, even zwaar gedrukt en even duidelijk. */
+.kl-cookie-knoppen { display: flex; gap: 12px; margin-top: 18px; }
+.kl-cookie-knop {
+  flex: 1 1 0; min-height: 50px; padding: 0 16px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: 700; color: var(--wit);
+  transition: background-color .15s ease, transform .15s ease;
+}
+.kl-cookie-knop:hover { transform: translateY(-1px); }
+.kl-cookie-ja { background: var(--teal); }
+.kl-cookie-ja:hover { background: var(--teal-dark); }
+.kl-cookie-nee { background: var(--inkt); }
+.kl-cookie-nee:hover { background: var(--inkt-lijn); }
+.kl-cookie-knop:focus-visible, .kl-cookie-sluit:focus-visible, .kl-cookie-tekst a:focus-visible { outline: 3px solid var(--inkt); outline-offset: 3px; }
+
+.kl-cookie-sluit {
+  display: block; margin: 14px auto 0; padding: 6px 4px;
+  background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: 14px; color: var(--tekst-2); text-decoration: underline;
+}
+.kl-cookie-sluit:hover { color: var(--inkt); }
+
+@keyframes kl-cookie-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .kl-cookie { animation: none; } }
+
+@media (max-width: 560px) {
+  .kl-cookie { left: 12px; right: 12px; bottom: 12px; width: auto; max-height: calc(100vh - 24px); }
+  .kl-cookie-kader { padding: 18px 16px 16px; }
+  .kl-cookie-titel { font-size: 19px; }
+}
