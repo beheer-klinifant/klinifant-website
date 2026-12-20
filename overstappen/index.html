@@ -28,10 +28,10 @@
 <link rel="apple-touch-icon" href="/img/logo/klinifant-app-icoon-180.png">
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=202612201744">
-<link rel="stylesheet" href="/css/cookies.css?v=202612201744">
-<script src="/js/main.js?v=202612201744" defer></script>
-<script src="/js/meting.js?v=202612201744" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=202612201942">
+<link rel="stylesheet" href="/css/cookies.css?v=202612201942">
+<script src="/js/main.js?v=202612201942" defer></script>
+<script src="/js/meting.js?v=202612201942" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.klinifant.nl/"}, {"@type": "ListItem", "position": 2, "name": "Overstappen", "item": "https://www.klinifant.nl/overstappen/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wat kost het om over te stappen?", "acceptedAnswer": {"@type": "Answer", "text": "Niets. Wij richten Klinifant voor je in. Werk je nu met een ander pakket of met Excel, dan kijken we samen wat er over kan."}}, {"@type": "Question", "name": "Worden mijn gegevens automatisch overgezet?", "acceptedAnswer": {"@type": "Answer", "text": "Uit de oude Klinifant wel. Uit een ander pakket of uit Excel zetten we het samen met je over: jij vertelt wat je mee wilt nemen en wij bekijken wat daarvan in Klinifant past."}}, {"@type": "Question", "name": "Hoeveel tijd kost het mij?", "acceptedAnswer": {"@type": "Answer", "text": "Weinig. Een demo van 30 minuten, een gesprek over hoe jouw kliniek werkt en, als je overstapt, een export uit je huidige pakket. De rest doen wij."}}, {"@type": "Question", "name": "Wanneer zeg ik mijn huidige pakket op?", "acceptedAnswer": {"@type": "Answer", "text": "Pas als Klinifant bij je draait en je er zeker van bent. Kijk in je overeenkomst naar de opzegtermijn. Je dossiers moet je twintig jaar bewaren: vraag je huidige leverancier om een export en bewaar die goed. Lees meer over de bewaartermijn van een medisch dossier."}}, {"@type": "Question", "name": "Zit ik vast aan een contract?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Je kunt elke maand opzeggen, en als je stopt, krijg je je gegevens mee, zonder kosten. Betaal je per jaar, dan geldt dat voor het hele jaar."}}, {"@type": "Question", "name": "Ik werk nog niet met software. Is Klinifant dan niet te groot voor mij?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Je begint met wat je nodig hebt. Werk je alleen, dan betaal je als Starter €5 per klant in je eerste jaar. Geen klanten? Geen kosten. Wij helpen je met het instellen."}}]}</script>
 </head>
@@ -75,10 +75,64 @@
     <div class="knoppen"><a class="knop knop-teal" href="/demo/">Plan een gratis demo</a><a class="knop knop-wit" href="/prijzen/">Bekijk de prijzen</a></div>
   </div>
 </section>
+<style>
+.punten{grid-template-columns:repeat(2,1fr)}
+.punten .kenmerk{background:var(--zand)}
+@media (min-width:900px){.punten{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:600px){.punten{grid-template-columns:1fr}}
+</style>
+<section class="sectie" style="padding-top:48px;padding-bottom:24px">
+  <div class="wrap">
+    <div class="sectie-kop-smal" style="margin-bottom:24px">
+      <h2 class="h2">Dit krijg je met Klinifant</h2>
+    </div>
+    <ul class="kenmerken punten">
+      <li class="kenmerk">
+        <strong>Betaalbaar</strong>
+        <p>Werk je alleen en heb je nog geen klanten? Dan betaal je niets. Als Starter betaal je in je eerste jaar €5 per klant die is geweest, daarna één vast bedrag.</p>
+      </li>
+      <li class="kenmerk">
+        <strong>Compleet</strong>
+        <p>Agenda, online boeken, dossier met zones en lotnummers, afrekenen en voorraad, samen in één app.</p>
+      </li>
+      <li class="kenmerk">
+        <strong>Gebruiksvriendelijk</strong>
+        <p>Bedacht aan de stoel en elke dag gebruikt in een echte kliniek. Het werkt op iPad, telefoon en computer.</p>
+      </li>
+      <li class="kenmerk">
+        <strong>Slim</strong>
+        <p>Klinifant stuurt zelf nazorg- en terugkomberichten, houdt je voorraad en dossiers bij en laat zien wat elke behandeling en elke behandelaar je oplevert.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sectie" style="padding-top:24px;padding-bottom:0">
+  <div class="wrap">
+    <div class="sectie-kop-smal" style="margin-bottom:0">
+      <h2 class="h2">Zo werkt Klinifant</h2>
+    </div>
+  </div>
+</section>
+<!-- Het filmpje op de hoofdpagina. Nieuwe video of aanpassing? Pas hier alleen bron (src), startbeeld (poster), ondertitels (track) en bijschrift (figcaption) aan. De rest van de pagina verandert niet. -->
+<section id="werkt" class="c4-film">
+  <div class="wrap">
+    <figure class="c4-video" id="video">
+      <video controls preload="none" playsinline poster="/img/video-startbeeld.jpg" width="1920" height="1080" aria-label="Video: Klinifant, alles van je kliniek in één app">
+        <source src="/video/klinifant-zo-werkt-het.mp4" type="video/mp4">
+        <track kind="captions" srclang="nl" label="Nederlands" src="/video/klinifant-zo-werkt-het.nl.vtt">
+        Je browser kan deze video niet afspelen. <a href="/video/klinifant-zo-werkt-het.mp4">Download de video</a>.
+      </video>
+      <figcaption>Bekijk in ruim een minuut wat Klinifant voor je kliniek doet, van rooster en boeken tot mails en dashboards.</figcaption>
+    </figure>
+  </div>
+</section>
+
+
 <section class="sectie bg-zand" style="padding-top:64px">
   <div class="wrap">
     <div class="sectie-kop-smal">
-      <h2 class="h2">Voor wie we dit doen</h2>
+      <h2 class="h2">Voor wie we het overstappen regelen</h2>
     </div>
     <ul class="kenmerken">
       <li class="kenmerk">

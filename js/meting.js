@@ -38,8 +38,15 @@
     // Google Ads: conversie "Margecheck gebruikt". Vorm: AW-XXXXXXXXXX/XXXXXXXXXXXXXXXXXX (zelfde account als googleAdsId)
     googleAdsConversieMargecheck: 'AW-18646570159/Yjm8CISY3NAdEK-psLtF',
     // LinkedIn: ID van de conversieregel "Margecheck gebruikt", alleen cijfers
-    linkedinConversieIdMargecheck: ''
+    linkedinConversieIdMargecheck: '',
     // Meta heeft hiervoor geen apart ID nodig: dat is het aangepaste event "MargecheckGebruikt".
+
+    // Derde conversie: de film is bekeken (minstens 75% afgespeeld, hooguit één keer per paginabezoek).
+    // Google Ads: conversie "Film bekeken". Vorm: AW-XXXXXXXXXX/XXXXXXXXXXXXXXXXXX (zelfde account als googleAdsId)
+    googleAdsConversieFilm: 'AW-18646570159/XdhwCJe26tAdEK-psLtF',
+    // LinkedIn: ID van de conversieregel "Film bekeken", alleen cijfers
+    linkedinConversieIdFilm: ''
+    // Meta: het aangepaste event "FilmBekeken".
   };
   // ============================================================================
 
@@ -50,7 +57,9 @@
     linkedinPartnerId: /^\d{4,12}$/,
     linkedinConversieId: /^\d{4,12}$/,
     googleAdsConversieMargecheck: /^AW-\d{6,15}\/[A-Za-z0-9_-]{6,}$/,
-    linkedinConversieIdMargecheck: /^\d{4,12}$/
+    linkedinConversieIdMargecheck: /^\d{4,12}$/,
+    googleAdsConversieFilm: /^AW-\d{6,15}\/[A-Za-z0-9_-]{6,}$/,
+    linkedinConversieIdFilm: /^\d{4,12}$/
   };
   // Alleen waarden die eruitzien als een ID doen mee; een typefout laadt dus niets in plaats van iets geks.
   var ID = {};
@@ -59,7 +68,7 @@
     ID[naam] = CONTROLE[naam].test(waarde) ? waarde : '';
     if (waarde && !ID[naam] && window.console) console.warn('meting.js: ' + naam + ' lijkt geen geldig ID en wordt genegeerd.');
   });
-  ['googleAdsConversie', 'googleAdsConversieMargecheck'].forEach(function (naam) {
+  ['googleAdsConversie', 'googleAdsConversieMargecheck', 'googleAdsConversieFilm'].forEach(function (naam) {
     if (ID[naam] && ID[naam].split('/')[0] !== ID.googleAdsId) {
       if (window.console) console.warn('meting.js: ' + naam + ' hoort bij een ander account dan googleAdsId en wordt genegeerd.');
       ID[naam] = '';
@@ -188,6 +197,17 @@
       }
     }
   };
+  CONVERSIES.film_bekeken = function () {
+    if (ID.googleAdsId && ID.googleAdsConversieFilm && window.gtag) {
+      window.gtag('event', 'conversion', { send_to: ID.googleAdsConversieFilm });
+    }
+    if (ID.metaPixelId && window.fbq) {
+      window.fbq('trackCustom', 'FilmBekeken');
+    }
+    if (ID.linkedinPartnerId && ID.linkedinConversieIdFilm && window.lintrk) {
+      window.lintrk('track', { conversion_id: Number(ID.linkedinConversieIdFilm) });
+    }
+  };
   // Deze conversie telt hooguit één keer per sessie (de eerste keer dat je de Margecheck gebruikt).
   var EENMAAL = { margecheck_gebruik: true };
   function alGeteld(naam) {
@@ -260,7 +280,7 @@
     kader.appendChild(maak('p', { id: 'kl-cookie-titel', 'class': 'kl-cookie-titel' }, 'Mogen we meten wat onze advertenties opleveren?'));
 
     var tekst = maak('p', { id: 'kl-cookie-tekst', 'class': 'kl-cookie-tekst' },
-      'Met jouw toestemming gebruiken we ' + dienstenTekst() + ' om te zien welke advertenties tot een demo-aanvraag of gebruik van de Margecheck leiden, ' +
+      'Met jouw toestemming gebruiken we ' + dienstenTekst() + ' om te zien welke advertenties tot een demo-aanvraag, gebruik van de Margecheck of het bekijken van de film leiden, ' +
       'en om je later advertenties van ons te kunnen tonen. ' +
       'Die diensten plaatsen dan cookies en krijgen gegevens over je bezoek. Zonder toestemming laden ze niet. ' +
       'De website werkt hetzelfde, wat je ook kiest. Je kunt je keuze altijd wijzigen via Cookie-instellingen onderaan de pagina. ');
@@ -384,6 +404,38 @@
     }
   }
 
+  // ---------- Film bekeken ----------
+
+  // Telt als bekeken: er is in totaal minstens 75% van de duur echt afgespeeld, hooguit één keer per paginabezoek.
+  // We tellen kijktijd: alleen kleine, gewone stappen van het afspeelpunt tellen mee. Doorspoelen telt dus niet als kijken.
+  // Eén luisteraar op document (timeupdate bubbelt niet, daarom met capture), zodat ook later ingevoegde films meetellen.
+  function bewaakFilm() {
+    var gemeld = false;
+    var staat = new WeakMap(); // per video: { vorige, totaal }
+    document.addEventListener('timeupdate', function (e) {
+      var v = e.target;
+      if (gemeld || !v.matches || !v.matches('figure.c4-video video')) return;
+      var s = staat.get(v);
+      if (!s) { s = { vorige: null, totaal: 0 }; staat.set(v, s); }
+      var nu = v.currentTime;
+      if (v.seeking || v.paused) { s.vorige = nu; return; }
+      var stap = s.vorige === null ? 0 : nu - s.vorige;
+      s.vorige = nu;
+      if (stap > 0 && stap <= 1.5) s.totaal += stap;
+      if (isFinite(v.duration) && v.duration > 0 && s.totaal / v.duration >= 0.75) {
+        gemeld = true;
+        conversie('film_bekeken');
+      }
+    }, true);
+    // Na spoelen of pauze begint het tellen opnieuw vanaf het nieuwe punt.
+    ['seeked', 'play', 'pause'].forEach(function (naam) {
+      document.addEventListener(naam, function (e) {
+        var s = e.target && staat.get(e.target);
+        if (s) s.vorige = null;
+      }, true);
+    });
+  }
+
   var aanvraagGemeld = false;
   function meldAanvraag() {
     if (aanvraagGemeld) return;
@@ -435,6 +487,7 @@
       });
     }
     bewaakAanvraag();
+    bewaakFilm();
   }
 
   window.klMeting = {
