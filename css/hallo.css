@@ -1,0 +1,200 @@
+/* klinifant.nl/hallo: de pagina achter de ansichtkaart. Staat los van style.css (geen menu, eigen opmaak). */
+
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/fonts/hanken-grotesk-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/fraunces-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/caveat-600.woff2') format('woff2'); }
+
+:root {
+  --teal: #0F766E; --teal-dark: #0B5A4A; --mint: #BFE8DE; --perzik: #F6C89F;
+  --zand-licht: #FBF8F4; --inkt: #15262B; --inkt-lijn: #2F4247; --tekst-2: #4F5D61;
+  --lijn: #E6DED3; --wit: #FFFFFF; --fout: #8E2A1D;
+  --font: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --hand: 'Caveat', cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--zand-licht); color: var(--inkt); font-family: var(--font); font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
+h2:focus { outline: none; }
+img, video { display: block; max-width: 100%; height: auto; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; }
+a { color: var(--teal-dark); }
+a:hover { color: var(--inkt); }
+:focus-visible { outline: 3px solid var(--inkt); outline-offset: 3px; }
+.h-aanbod :focus-visible { outline-color: var(--perzik); }
+
+.h-breed { max-width: 1160px; margin: 0 auto; width: 100%; }
+.h-hand { font-family: var(--hand); font-weight: 600; font-size: 28px; line-height: 1.2; }
+
+/* ---------- Knoppen ---------- */
+.h-knop {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; min-height: 58px; padding: 14px 32px;
+  border: 2px solid transparent; border-radius: 999px; cursor: pointer;
+  font-family: var(--font); font-size: 19px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none;
+}
+.h-knop-donker { background: var(--teal-dark); color: var(--zand-licht); }
+.h-knop-donker:hover { background: var(--inkt); color: var(--zand-licht); }
+.h-knop-donker:disabled { opacity: .7; cursor: progress; }
+.h-knop-rand { border-color: var(--teal-dark); color: var(--teal-dark); }
+.h-knop-rand:hover { background: var(--zand-licht); color: var(--inkt); }
+.h-knop-perzik { background: var(--perzik); color: var(--inkt); }
+.h-knop-perzik:hover { background: var(--zand-licht); color: var(--inkt); }
+
+/* ---------- 1. Welkom en film ---------- */
+.h-welkom { background: var(--perzik); padding: 18px 24px 32px; }
+.h-logo { display: inline-block; }
+.h-logo img { width: 95px; }
+.h-welkom-rij { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+.h-welkom-tekst { display: flex; flex-direction: column; gap: 10px; }
+.h-welkom h1 { font-size: 34px; line-height: 1.08; letter-spacing: -0.5px; color: var(--teal-dark); }
+.h-welkom-tekst p { font-weight: 500; line-height: 1.45; }
+.h-film { display: flex; flex-direction: column; min-width: 0; }
+/* De film is 4:5. Op een laag scherm wordt hij smaller, zodat de knop eronder zo veel mogelijk in beeld blijft. */
+.h-film video, .h-ondertitel { width: 100%; width: min(100%, max(272px, calc((100vh - 390px) * .8))); width: min(100%, max(272px, calc((100svh - 390px) * .8))); align-self: center; }
+.h-film video { height: auto; aspect-ratio: 4 / 5; border-radius: 16px; background: var(--inkt); object-fit: cover; }
+.h-film video.met-ondertitel { border-radius: 16px 16px 0 0; }
+.h-ondertitel p { flex: 1; }
+.h-pauze { flex-shrink: 0; width: 44px; height: 44px; border: 2px solid currentColor; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: transparent; color: var(--wit); cursor: pointer; }
+.h-pauze .i-speel, .h-pauze.is-gepauzeerd .i-pauze { display: none; }
+.h-pauze.is-gepauzeerd .i-speel { display: block; }
+.h-ondertitel .h-pauze:focus-visible { outline-color: var(--perzik); }
+.h-ondertitel { min-height: 60px; padding: 8px 12px; gap: 12px; border-radius: 0 0 16px 16px; font-size: 15px; display: flex; align-items: center; justify-content: center; background: var(--inkt); color: var(--wit); font-weight: 500; line-height: 1.4; text-align: center; }
+.h-film-knoppen { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.h-speler { display: flex; align-items: center; gap: 14px; }
+.h-rond { flex-shrink: 0; width: 52px; height: 52px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--teal-dark); color: var(--zand-licht); cursor: pointer; }
+.h-rond:hover { background: var(--inkt); }
+.h-speler .i-speel, .h-speler .i-stil, .h-speler .is-gepauzeerd .i-pauze, .h-speler .is-stil .i-geluid { display: none; }
+.h-speler .is-gepauzeerd .i-speel, .h-speler .is-stil .i-stil { display: block; }
+.h-tijd { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: var(--teal-dark); font-variant-numeric: tabular-nums; }
+.h-balk { height: 6px; border-radius: 3px; background: var(--zand-licht); overflow: hidden; }
+.h-balk i { display: block; width: 0; height: 100%; background: var(--teal-dark); }
+/* Na "geluid aan" is "Bel mij maar" de hoofdknop. */
+.h-film.is-aan .h-knop-rand { background: var(--teal-dark); color: var(--zand-licht); }
+
+/* ---------- 2. Het aanbod ---------- */
+.h-aanbod { background: var(--teal-dark); color: var(--zand-licht); padding: 52px 24px 56px; }
+.h-aanbod-kop { display: flex; flex-direction: column; gap: 22px; max-width: 720px; }
+.h-aanbod h2 { font-size: 40px; line-height: 1.1; }
+.h-aanbod-kop p { line-height: 1.55; }
+.h-aanbod .h-hand { color: var(--perzik); margin-top: 8px; line-height: 1.2; }
+.h-scherm { display: flex; flex-direction: column; gap: 16px; margin-top: 36px; }
+.h-scherm h3 { font-size: 26px; line-height: 1.2; }
+.h-scherm-tekst p { margin-top: 6px; font-size: 17px; line-height: 1.45; color: var(--mint); }
+.h-toestel { display: block; align-self: center; width: min(316px, 100%); aspect-ratio: 316 / 496; overflow: hidden; border: 8px solid var(--inkt); border-radius: 36px; background: var(--zand-licht); }
+.h-toestel img { width: 100%; }
+.h-aanbod-knop { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 40px; }
+.h-aanbod-knop p { font-size: 15px; color: var(--mint); text-align: center; }
+
+/* ---------- 3. Chocola en bellen ---------- */
+.h-bellen { padding: 44px 24px 56px; }
+.h-formulier { display: flex; flex-direction: column; gap: 18px; }
+.h-nep { position: absolute; left: -9999px; }
+.h-bellen-kop { display: flex; flex-direction: column; gap: 18px; }
+.h-bellen h2 { font-size: 38px; line-height: 1.1; color: var(--teal-dark); }
+.h-chocola { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 20px; border-bottom: 2px solid var(--lijn); }
+.h-chocola legend { font-size: 34px; line-height: 1.1; margin-bottom: 12px; }
+.h-keuze { position: relative; display: block; }
+.h-keuze input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.h-keuze span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 16px; border: 2px solid var(--teal-dark); border-radius: 999px; color: var(--teal-dark); font-size: 16px; font-weight: 700; white-space: nowrap; }
+.h-keuze input:checked + span { background: var(--teal-dark); color: var(--zand-licht); }
+.h-keuze input:focus-visible + span { outline: 3px solid var(--inkt); outline-offset: 3px; }
+.h-velden { display: flex; flex-direction: column; gap: 18px; }
+.h-veld { display: flex; flex-direction: column; gap: 6px; }
+.h-veld > label:not(.h-ja), .h-moment legend { font-size: 16px; font-weight: 700; }
+.h-moment legend { margin-bottom: 8px; }
+.h-moment > div { display: flex; gap: 8px; }
+.h-moment .h-keuze { flex: 1 1 0; min-width: 0; }
+.h-moment .h-keuze span { padding: 10px 6px; }
+.h-veld input[type="text"], .h-veld input[type="tel"] { width: 100%; height: 52px; padding: 0 16px; border: 2px solid #8A969A; border-radius: 12px; background: var(--wit); color: var(--inkt); font-family: var(--font); font-size: 17px; }
+.h-veld [aria-invalid="true"] { border-color: var(--fout) !important; }
+.h-ja { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; font-size: 16px; line-height: 1.4; cursor: pointer; }
+.h-ja input { flex-shrink: 0; width: 24px; height: 24px; margin: 0; accent-color: var(--teal-dark); }
+.h-ja input[aria-invalid="true"] { outline: 2px solid var(--fout); outline-offset: 2px; }
+.h-moment [aria-invalid="true"] + span { border-color: var(--fout); }
+.h-fout { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--fout); margin-top: 6px; }
+.h-fout-versturen { margin: 0; padding: 12px 16px; border: 2px solid var(--fout); border-radius: 12px; background: var(--wit); }
+.h-fout a { color: var(--fout); }
+.h-app { align-self: center; display: flex; align-items: center; min-height: 44px; font-size: 17px; font-weight: 600; }
+.h-klein { font-size: 14px; color: var(--tekst-2); text-align: center; }
+
+/* ---------- 4. Bedankt en voettekst ---------- */
+.h-bedankt { display: flex; flex-direction: column; align-items: flex-start; min-height: 100vh; min-height: 100svh; padding: 24px 24px 40px; background: var(--perzik); }
+.h-bedankt-midden { flex: 1; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; text-align: center; }
+.h-bedankt h2 { font-size: 40px; line-height: 1.12; color: var(--teal-dark); }
+.h-bedankt .h-hand, .h-voet .h-hand { font-size: 26px; }
+.h-bedankt-midden a, .h-voet-rondkijken a { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 700; }
+.h-voet { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 48px 24px 56px; background: var(--perzik); text-align: center; }
+.h-voet-rondkijken { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.h-voet .h-klein { color: var(--inkt); }
+.h-voet .h-klein a { color: var(--inkt); display: inline-block; padding: 6px 0; }
+/* Na versturen blijft alleen het bedankscherm over. */
+body.is-bedankt .h-welkom, body.is-bedankt .h-aanbod, body.is-bedankt .h-bellen, body.is-bedankt .h-voet { display: none; }
+body.is-bedankt .h-bedankt .h-logo img { width: 127px; }
+
+/* Cookiebanner: op een telefoon wat compacter, zodat er genoeg van de pagina zichtbaar blijft. */
+@media (max-width: 560px) {
+  .kl-cookie .kl-cookie-titel { font-size: 17px; }
+  .kl-cookie .kl-cookie-tekst { font-size: 13px; line-height: 1.45; }
+  .kl-cookie .kl-cookie-knoppen { margin-top: 12px; }
+  .kl-cookie .kl-cookie-knop { min-height: 44px; }
+}
+
+/* Lage telefoonschermen (Safari met balken): compacter, zodat titel en startknop samen in beeld staan. */
+@media (max-width: 899px) and (max-height: 760px) {
+  .h-welkom { padding-top: 12px; }
+  .h-welkom-rij { gap: 12px; margin-top: 12px; }
+  .h-welkom h1 { font-size: 30px; }
+  .h-film video, .h-ondertitel { width: min(100%, max(272px, calc((100vh - 316px) * .8))); width: min(100%, max(272px, calc((100svh - 316px) * .8))); }
+  .h-ondertitel { min-height: 48px; padding-top: 2px; padding-bottom: 2px; }
+  .h-film-knoppen { margin-top: 10px; }
+}
+
+/* ---------- Computer ---------- */
+@media (min-width: 900px) {
+  .h-welkom { padding: 32px 32px 80px; }
+  .h-logo img { width: 127px; }
+  .h-welkom-rij { flex-direction: row; align-items: center; gap: 48px; margin-top: 48px; }
+  .h-welkom-tekst { flex: 2 1 0; gap: 28px; }
+  .h-welkom h1 { font-size: clamp(44px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -1px; }
+  .h-welkom-tekst p { font-size: 22px; }
+  .h-film { flex: 3 1 0; }
+  .h-film video, .h-ondertitel { width: min(100%, 512px, max(288px, calc((100vh - 300px) * .8))); width: min(100%, 512px, max(288px, calc((100svh - 300px) * .8))); align-self: center; }
+  .h-film-knoppen { width: min(100%, 512px); align-self: center; }
+  .h-film video { border-radius: 24px; }
+  .h-film video.met-ondertitel { border-radius: 24px 24px 0 0; }
+  .h-ondertitel { min-height: 68px; border-radius: 0 0 24px 24px; font-size: 18px; }
+  .h-film-knoppen { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 20px; }
+  .h-film-knoppen > .h-knop { flex: 1 1 auto; width: auto; padding-left: 18px; padding-right: 18px; white-space: nowrap; }
+  .h-speler { flex: 1 1 320px; }
+
+  .h-aanbod { padding: 96px 32px; }
+  .h-aanbod-kop { gap: 28px; }
+  .h-aanbod h2 { font-size: 60px; line-height: 1.08; letter-spacing: -0.5px; }
+  .h-aanbod-kop p { font-size: 21px; line-height: 1.6; }
+  .h-aanbod .h-hand { font-size: 36px; }
+  .h-scherm { flex-direction: row; align-items: center; gap: 48px; margin-top: 72px; }
+  .h-scherm-om { flex-direction: row-reverse; }
+  .h-scherm-tekst { flex: 1 1 260px; }
+  .h-scherm h3 { font-size: 34px; }
+  .h-scherm-tekst p { font-size: 20px; }
+  .h-toestel { flex: 0 1 780px; width: auto; aspect-ratio: auto; border-width: 10px; border-radius: 26px; }
+  .h-toestel img { height: auto; }
+  .h-aanbod-knop { margin-top: 72px; gap: 20px; }
+  .h-aanbod-knop .h-knop { width: auto; }
+  .h-aanbod-knop p { font-size: 16px; }
+
+  .h-bellen { padding: 96px 32px; }
+  .h-formulier { flex-direction: row; align-items: flex-start; gap: 72px; }
+  .h-bellen-kop { flex: 1 1 0; gap: 28px; }
+  .h-bellen h2 { font-size: 60px; line-height: 1.08; letter-spacing: -0.5px; }
+  .h-chocola { flex-direction: row; flex-wrap: wrap; gap: 12px; border-bottom: 0; padding-bottom: 0; }
+  .h-chocola legend { font-size: 44px; margin-bottom: 20px; }
+  .h-velden { flex: 1 1 0; max-width: 520px; }
+}

@@ -280,7 +280,7 @@
     kader.appendChild(maak('p', { id: 'kl-cookie-titel', 'class': 'kl-cookie-titel' }, 'Mogen we meten wat onze advertenties opleveren?'));
 
     var tekst = maak('p', { id: 'kl-cookie-tekst', 'class': 'kl-cookie-tekst' },
-      'Met jouw toestemming gebruiken we ' + dienstenTekst() + ' om te zien welke advertenties tot een demo-aanvraag, gebruik van de Margecheck of het bekijken van de film leiden, ' +
+      'Met jouw toestemming gebruiken we ' + dienstenTekst() + ' om te zien welke advertenties tot een demo- of belafspraakaanvraag, gebruik van de Margecheck of het bekijken van de film leiden, ' +
       'en om je later advertenties van ons te kunnen tonen. ' +
       'Die diensten plaatsen dan cookies en krijgen gegevens over je bezoek. Zonder toestemming laden ze niet. ' +
       'De website werkt hetzelfde, wat je ook kiest. Je kunt je keuze altijd wijzigen via Cookie-instellingen onderaan de pagina. ');
@@ -368,6 +368,25 @@
     document.dispatchEvent(new CustomEvent('kl-toestemming', { detail: { keuze: keuze } }));
   }
 
+  // Een pagina kan de eerste vraag uitstellen met data-cookie-later op een onderdeel: de banner komt dan pas
+  // als de bezoeker daar naartoe scrolt. Tot die tijd laadt er niets (klinifant.nl/hallo, zodat het welkom vrij blijft).
+  function toonBannerStraks() {
+    var vanaf = document.querySelector('[data-cookie-later]');
+    if (!vanaf || !window.IntersectionObserver) { toonBanner(false); return; }
+    var kijker = new IntersectionObserver(function (lijst) {
+      var bereikt = lijst.some(function (o) { return o.isIntersecting || o.boundingClientRect.top < 0; });
+      if (!bereikt) return;
+      kijker.disconnect();
+      if (lees() === null) toonBanner(false);
+    }, { rootMargin: '0px 0px -60% 0px' });
+    kijker.observe(vanaf);
+    // Bij het bedankscherm is dat onderdeel weg: dan alsnog vragen.
+    document.addEventListener('klinifant:aanvraag-verstuurd', function () {
+      kijker.disconnect();
+      if (lees() === null) toonBanner(false);
+    });
+  }
+
   // ---------- Demo-aanvraag herkennen ----------
 
   function bewaakAanvraag() {
@@ -414,11 +433,12 @@
     var staat = new WeakMap(); // per video: { vorige, totaal }
     document.addEventListener('timeupdate', function (e) {
       var v = e.target;
-      if (gemeld || !v.matches || !v.matches('figure.c4-video video')) return;
+      if (gemeld || !v.matches || !v.matches('figure.c4-video video, [data-film] video')) return;
       var s = staat.get(v);
       if (!s) { s = { vorige: null, totaal: 0 }; staat.set(v, s); }
       var nu = v.currentTime;
-      if (v.seeking || v.paused) { s.vorige = nu; return; }
+      // De film op /hallo start vanzelf zonder geluid: dat telt nog niet als kijken.
+      if (v.seeking || v.paused || (v.muted && v.closest('[data-film]'))) { s.vorige = nu; return; }
       var stap = s.vorige === null ? 0 : nu - s.vorige;
       s.vorige = nu;
       if (stap > 0 && stap <= 1.5) s.totaal += stap;
@@ -460,7 +480,7 @@
       else {
         // Geen geldige toestemming (geweigerd, verlopen of gewist): zorg dat er ook geen meetcookies blijven staan.
         wisCookies();
-        if (keuze === null) toonBanner(false);
+        if (keuze === null) toonBannerStraks();
       }
       // Keuze gewijzigd in een ander tabblad: hier meebewegen.
       var invoerGedaan = false;
