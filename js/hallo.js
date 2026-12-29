@@ -178,11 +178,9 @@
   }
 
   function bericht() {
-    var chocola = form.elements.chocola.value;
     return [
       '[Via de kaart: klinifant.nl/hallo]',
       'Bellen: ' + form.elements.moment.value.toLowerCase(),
-      'Chocola: ' + (chocola || 'niet ingevuld'),
       'Ja om te bellen: aangevinkt bij "Ja, jullie mogen me bellen over Klinifant."'
     ].join('\n');
   }
